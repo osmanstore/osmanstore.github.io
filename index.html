@@ -12,6 +12,14 @@
 <meta property="og:image" content="https://osmanstore.github.io/images/hero-bg.jpg">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e7490">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Osman Store">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
@@ -50,6 +58,9 @@ header.hero p.sub{margin:14px auto 0;max-width:600px;color:#d7f4f7;font-size:cla
   box-shadow:0 6px 18px rgba(0,0,0,.12);
 }
 .cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);box-shadow:none}
+.installbtn{gap:8px;border:1px solid rgba(255,255,255,.55)}
+.installbtn svg{width:18px;height:18px;flex:none}
+.installhint{margin:12px auto 0;max-width:520px;color:#d7f4f7;font-size:13.5px;line-height:1.5;background:rgba(4,26,36,.30);border-radius:12px;padding:9px 14px}
 main{padding:26px 0 10px}
 .sec-head h2{margin:0;font-size:clamp(19px,4.8vw,24px)}
 .sec-head p{margin:6px 0 18px;color:var(--ink-soft);font-size:14.5px}
@@ -69,7 +80,7 @@ main{padding:26px 0 10px}
 .tab.is-on{background:var(--teal-dark);color:#fff;box-shadow:0 4px 12px rgba(14,116,144,.30)}
 .tab.is-on .n{background:rgba(255,255,255,.22);color:#fff}
 .tab:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:2px}
-@media(max-width:430px){.tab{font-size:16px;min-height:52px;gap:6px}}
+@media(max-width:430px){.tab{font-size:14.5px;min-height:52px;gap:5px}.tab .n{font-size:11.5px;padding:1px 7px;min-width:23px}}
 [hidden]{display:none!important}
 .secfoot{display:flex;justify-content:center;padding:22px 0 30px}
 .homebtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:11px 26px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--teal-dark);font-family:inherit;font-weight:800;font-size:16.5px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 14px rgba(13,27,42,.08);transition:background .15s ease,box-shadow .15s ease,transform .1s ease}
@@ -77,6 +88,10 @@ main{padding:26px 0 10px}
 .homebtn:active{transform:translateY(1px)}
 .homebtn:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:2px}
 .homebtn svg{width:19px;height:19px;flex:none}
+.cardfoot{margin-top:10px;display:flex;justify-content:center}
+.homebtn-sm{width:100%;max-width:220px;min-height:38px;padding:6px 14px;font-size:13.5px;border-radius:11px;gap:6px;border-color:rgba(14,116,144,.40);box-shadow:0 2px 8px rgba(13,27,42,.06)}
+.homebtn-sm svg{width:15px;height:15px}
+@media(max-width:430px){.homebtn-sm{max-width:none;min-height:40px;font-size:14px}}
 #list,#chargers{scroll-margin-top:88px}
 @media(max-width:430px){.sortbar{width:100%}.sortbtn{font-size:12.8px;padding:8px 8px}}
 .chargers{padding:26px 0 10px}
@@ -170,15 +185,20 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
       <a class="cta" href="https://wa.me/201066632062" rel="noopener">كلّمني على واتساب</a>
       <a class="cta ghost" href="#list">اللابات المستعملة</a>
       <a class="cta ghost" href="#chargers">شواحن اللابتوب</a>
+      <button type="button" class="cta ghost installbtn" id="installBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>
+        ثبّت التطبيق
+      </button>
     </div>
+    <p class="installhint" id="installHint" hidden>من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
   </div>
 </header>
 
 <nav class="tabbar-wrap" aria-label="أقسام الموقع">
   <div class="wrap">
     <div class="tabbar" role="tablist" aria-label="اختر القسم">
-      <button type="button" class="tab is-on" id="tab-laptops" role="tab" aria-selected="true" aria-controls="list" data-panel="list">لابات<span class="n" data-count="list"></span></button>
-      <button type="button" class="tab" id="tab-chargers" role="tab" aria-selected="false" aria-controls="chargers" data-panel="chargers" tabindex="-1">شواحن<span class="n" data-count="chargers"></span></button>
+      <button type="button" class="tab is-on" id="tab-laptops" role="tab" aria-selected="true" aria-controls="list" data-panel="list">اللابات المستعملة<span class="n" data-count="list"></span></button>
+      <button type="button" class="tab" id="tab-chargers" role="tab" aria-selected="false" aria-controls="chargers" data-panel="chargers" tabindex="-1">شواحن اللابتوب<span class="n" data-count="chargers"></span></button>
     </div>
   </div>
 </nav>
@@ -195,7 +215,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
   <div class="list" id="cards">
       <article class="item" data-price="8000">
         <a class="shot" href="images/probook-650-g2.jpg" target="_blank" rel="noopener">
-          <img src="images/probook-650-g2.jpg" alt="HP ProBook 650 G2 — 8,000 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/probook-650-g2.jpg" alt="HP ProBook 650 G2 — ٨.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP ProBook 650 G2</h2>
@@ -210,13 +230,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٨.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20ProBook%20650%20G2%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%288%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20ProBook%20650%20G2%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="15000">
         <a class="shot" href="images/inspiron-5567.jpg" target="_blank" rel="noopener">
-          <img src="images/inspiron-5567.jpg" alt="Dell Inspiron 5567 — 15,000 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/inspiron-5567.jpg" alt="Dell Inspiron 5567 — ١٥.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Inspiron 5567</h2>
@@ -231,13 +257,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">١٥.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Inspiron%205567%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%2815%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Inspiron%205567%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A1%D9%A5.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="13000">
         <a class="shot" href="images/hp-15-bs0xx.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-15-bs0xx.jpg" alt="HP 15-bs0xx — 13,000 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-15-bs0xx.jpg" alt="HP 15-bs0xx — ١٣.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP 15-bs0xx</h2>
@@ -252,13 +284,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag + Windows 10 license</p>
           <div class="buy">
             <span class="pricebox"><span class="price">١٣.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%2015-bs0xx%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%2813%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%2015-bs0xx%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A1%D9%A3.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="8600">
         <a class="shot" href="images/latitude-5490.jpg" target="_blank" rel="noopener">
-          <img src="images/latitude-5490.jpg" alt="Dell Latitude 5490 — 8,600 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/latitude-5490.jpg" alt="Dell Latitude 5490 — ٨.٦٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Latitude 5490</h2>
@@ -272,13 +310,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٨.٦٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%205490%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%288%2C600%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%205490%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8.%D9%A6%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="8500">
         <a class="shot" href="images/revolve-810-g3.jpg" target="_blank" rel="noopener">
-          <img src="images/revolve-810-g3.jpg" alt="HP Revolve 810 G3 Tablet — 8,500 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/revolve-810-g3.jpg" alt="HP Revolve 810 G3 Tablet — ٨.٥٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP Revolve 810 G3 Tablet</h2>
@@ -291,13 +335,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </ul>
           <div class="buy">
             <span class="pricebox"><span class="price">٨.٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Revolve%20810%20G3%20Tablet%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%288%2C500%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Revolve%20810%20G3%20Tablet%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8.%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="8000">
         <a class="shot" href="images/latitude-e6540.jpg" target="_blank" rel="noopener">
-          <img src="images/latitude-e6540.jpg" alt="Dell Latitude E6540 — 8,000 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/latitude-e6540.jpg" alt="Dell Latitude E6540 — ٨.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Latitude E6540</h2>
@@ -312,13 +362,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٨.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6540%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%288%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6540%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="7500">
         <a class="shot" href="images/lenovo-g5080.jpg" target="_blank" rel="noopener">
-          <img src="images/lenovo-g5080.jpg" alt="Lenovo G5080 — 7,500 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/lenovo-g5080.jpg" alt="Lenovo G5080 — ٧.٥٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Lenovo G5080</h2>
@@ -333,13 +389,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٧.٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Lenovo%20G5080%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%287%2C500%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Lenovo%20G5080%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A7.%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="6500">
         <a class="shot" href="images/inspiron-5521.jpg" target="_blank" rel="noopener">
-          <img src="images/inspiron-5521.jpg" alt="Dell Inspiron 5521 — 6,500 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/inspiron-5521.jpg" alt="Dell Inspiron 5521 — ٦.٥٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Inspiron 5521</h2>
@@ -354,13 +416,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٦.٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Inspiron%205521%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%286%2C500%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Inspiron%205521%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6.%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="6000">
         <a class="shot" href="images/elitebook-850-g1.jpg" target="_blank" rel="noopener">
-          <img src="images/elitebook-850-g1.jpg" alt="HP EliteBook 850 G1 — 6,000 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/elitebook-850-g1.jpg" alt="HP EliteBook 850 G1 — ٦.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP EliteBook 850 G1</h2>
@@ -375,13 +443,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٦.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20EliteBook%20850%20G1%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%286%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20EliteBook%20850%20G1%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="6000">
         <a class="shot" href="images/elitebook-840-g2.jpg" target="_blank" rel="noopener">
-          <img src="images/elitebook-840-g2.jpg" alt="HP EliteBook 840 G2 — 6,000 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/elitebook-840-g2.jpg" alt="HP EliteBook 840 G2 — ٦.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP EliteBook 840 G2</h2>
@@ -396,13 +470,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٦.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20EliteBook%20840%20G2%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%286%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20EliteBook%20840%20G2%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="6000">
         <a class="shot" href="images/e6430-i7.jpg" target="_blank" rel="noopener">
-          <img src="images/e6430-i7.jpg" alt="Dell Latitude E6430 — Quad-Core i7 2.7GHz — 6,000 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/e6430-i7.jpg" alt="Dell Latitude E6430 — Quad-Core i7 2.7GHz — ٦.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Latitude E6430 — Quad-Core i7 2.7GHz</h2>
@@ -416,13 +496,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٦.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20Quad-Core%20i7%202.7GHz%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%286%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20Quad-Core%20i7%202.7GHz%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="5400">
         <a class="shot" href="images/latitude-3450.jpg" target="_blank" rel="noopener">
-          <img src="images/latitude-3450.jpg" alt="Dell Latitude 3450 — 5,400 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/latitude-3450.jpg" alt="Dell Latitude 3450 — ٥.٤٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Latitude 3450</h2>
@@ -436,13 +522,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٥.٤٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%203450%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%285%2C400%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%203450%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A5.%D9%A4%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="5000">
         <a class="shot" href="images/latitude-e5440.jpg" target="_blank" rel="noopener">
-          <img src="images/latitude-e5440.jpg" alt="Dell Latitude E5440 — 5,000 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/latitude-e5440.jpg" alt="Dell Latitude E5440 — ٥.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Latitude E5440</h2>
@@ -456,13 +548,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٥.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E5440%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%285%2C000%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E5440%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A5.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="4500">
         <a class="shot" href="images/e6430-i5-nvidia.jpg" target="_blank" rel="noopener">
-          <img src="images/e6430-i5-nvidia.jpg" alt="Dell Latitude E6430 — i5 / Nvidia — 4,500 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/e6430-i5-nvidia.jpg" alt="Dell Latitude E6430 — i5 / Nvidia — ٤.٥٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Latitude E6430 — i5 / Nvidia</h2>
@@ -476,13 +574,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٤.٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20i5%20/%20Nvidia%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%284%2C500%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20i5%20%2F%20Nvidia%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A4.%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="4400">
         <a class="shot" href="images/fujitsu-ah530.jpg" target="_blank" rel="noopener">
-          <img src="images/fujitsu-ah530.jpg" alt="Fujitsu LifeBook AH530 — 4,400 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/fujitsu-ah530.jpg" alt="Fujitsu LifeBook AH530 — ٤.٤٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Fujitsu LifeBook AH530</h2>
@@ -496,13 +600,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٤.٤٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Fujitsu%20LifeBook%20AH530%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%284%2C400%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Fujitsu%20LifeBook%20AH530%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A4.%D9%A4%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="4200">
         <a class="shot" href="images/pavilion-dv6.jpg" target="_blank" rel="noopener">
-          <img src="images/pavilion-dv6.jpg" alt="HP Pavilion dv6 — 4,200 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/pavilion-dv6.jpg" alt="HP Pavilion dv6 — ٤.٢٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP Pavilion dv6</h2>
@@ -517,13 +627,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٤.٢٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Pavilion%20dv6%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%284%2C200%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Pavilion%20dv6%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A4.%D9%A2%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="3700">
         <a class="shot" href="images/elitebook-8440p.jpg" target="_blank" rel="noopener">
-          <img src="images/elitebook-8440p.jpg" alt="HP EliteBook 8440p — 3,700 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/elitebook-8440p.jpg" alt="HP EliteBook 8440p — ٣.٧٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP EliteBook 8440p</h2>
@@ -537,13 +653,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٣.٧٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20EliteBook%208440p%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%283%2C700%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20EliteBook%208440p%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3.%D9%A7%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="3600">
         <a class="shot" href="images/e6410.jpg" target="_blank" rel="noopener">
-          <img src="images/e6410.jpg" alt="Dell Latitude E6410 — 3,600 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/e6410.jpg" alt="Dell Latitude E6410 — ٣.٦٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Latitude E6410</h2>
@@ -559,13 +681,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٣.٦٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6410%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%283%2C600%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6410%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3.%D9%A6%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="3500">
         <a class="shot" href="images/e6430-i5-500.jpg" target="_blank" rel="noopener">
-          <img src="images/e6430-i5-500.jpg" alt="Dell Latitude E6430 — i5 / 500GB — 3,500 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/e6430-i5-500.jpg" alt="Dell Latitude E6430 — i5 / 500GB — ٣.٥٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Latitude E6430 — i5 / 500GB</h2>
@@ -579,13 +707,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٣.٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20i5%20/%20500GB%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%283%2C500%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20i5%20%2F%20500GB%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3.%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="2800">
         <a class="shot" href="images/pavilion-dv9000.jpg" target="_blank" rel="noopener">
-          <img src="images/pavilion-dv9000.jpg" alt="HP Pavilion dv9000 — 2,800 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/pavilion-dv9000.jpg" alt="HP Pavilion dv9000 — ٢.٨٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP Pavilion dv9000</h2>
@@ -600,16 +734,16 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <p class="gifts">🎁 Wireless mouse</p>
           <div class="buy">
             <span class="pricebox"><span class="price">٢.٨٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Pavilion%20dv9000%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%282%2C800%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Pavilion%20dv9000%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A2.%D9%A8%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
-  </div>
-  <div class="secfoot">
-    <button type="button" class="homebtn" data-home>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-      الرئيسية
-    </button>
   </div>
 </main>
 
@@ -622,7 +756,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
   <div class="list" id="charger-cards">
       <article class="item" data-price="300">
         <a class="shot" href="images/hp-charger-old.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-charger-old.jpg" alt="HP Charger (Old model) — 65 Watt — 300 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-charger-old.jpg" alt="HP Charger (Old model) — 65 Watt — ٣٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP Charger (Old model)</h2>
@@ -631,13 +765,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           <li>High copy</li>
           </ul>
           <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%28Old%20model%29%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28300%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%28Old%20model%29%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="300">
         <a class="shot" href="images/hp-charger-new.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-charger-new.jpg" alt="HP Charger (New model) — 65 Watt — 300 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-charger-new.jpg" alt="HP Charger (New model) — 65 Watt — ٣٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP Charger (New model)</h2>
@@ -646,13 +786,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           <li>High copy</li>
           </ul>
           <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%28New%20model%29%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28300%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%28New%20model%29%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="600">
         <a class="shot" href="images/hp-charger-typec.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-charger-typec.jpg" alt="HP Charger Type-C — 65 Watt — 600 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-charger-typec.jpg" alt="HP Charger Type-C — 65 Watt — ٦٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP Charger Type-C</h2>
@@ -661,13 +807,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           <li>High copy</li>
           </ul>
           <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20Type-C%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28600%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20Type-C%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="550">
         <a class="shot" href="images/hp-charger-used.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-charger-used.jpg" alt="HP Charger — استيراد أصلي مستعمل — مخصص للموديلات القديمة — 550 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-charger-used.jpg" alt="HP Charger — استيراد أصلي مستعمل — مخصص للموديلات القديمة — ٥٥٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP Charger</h2>
@@ -677,13 +829,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           <li>مخصص للموديلات القديمة</li>
           </ul>
           <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF%20%D8%A3%D8%B5%D9%84%D9%8A%20%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28550%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF%20%D8%A3%D8%B5%D9%84%D9%8A%20%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A5%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="650">
         <a class="shot" href="images/hp-charger-used-newmodels.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-charger-used-newmodels.jpg" alt="HP Charger — استيراد أصلي مستعمل — مخصص للموديلات الجديدة — 650 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-charger-used-newmodels.jpg" alt="HP Charger — استيراد أصلي مستعمل — مخصص للموديلات الجديدة — ٦٥٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP Charger</h2>
@@ -693,13 +851,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           <li>مخصص للموديلات الجديدة</li>
           </ul>
           <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF%20%D8%A3%D8%B5%D9%84%D9%8A%20%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%20%D9%85%D8%AE%D8%B5%D8%B5%20%D9%84%D9%84%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28650%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF%20%D8%A3%D8%B5%D9%84%D9%8A%20%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%20%D9%85%D8%AE%D8%B5%D8%B5%20%D9%84%D9%84%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
       <article class="item" data-price="1000">
         <a class="shot" href="images/hp-charger-typec-original.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-charger-typec-original.jpg" alt="HP Charger Type-C — 65 Watt — استيراد أصلي — 1000 جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-charger-typec-original.jpg" alt="HP Charger Type-C — 65 Watt — استيراد أصلي — ١.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP Charger Type-C</h2>
@@ -708,19 +872,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           <li>استيراد أصلي</li>
           </ul>
           <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20Type-C%20%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF%20%D8%A3%D8%B5%D9%84%D9%8A%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%281000%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20Type-C%20%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF%20%D8%A3%D8%B5%D9%84%D9%8A%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A1.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
           </div>
         </div>
       </article>
 
 
     </div>
-  <div class="secfoot">
-    <button type="button" class="homebtn" data-home>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-      الرئيسية
-    </button>
-  </div>
   </section>
 
 <footer>
@@ -820,6 +984,25 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
     window.scrollTo(0, barTop);
   }
 })();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('installBtn'), hint=document.getElementById('installHint'), deferred=null;
+  if(!btn) return;
+  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  if(!standalone) btn.hidden=false;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e; if(!standalone) btn.hidden=false;
+  });
+  btn.addEventListener('click', function(){
+    if(deferred){ var p=deferred; deferred=null; p.prompt(); return; }
+    if(hint) hint.hidden=!hint.hidden;
+  });
+  window.addEventListener('appinstalled', function(){ btn.hidden=true; if(hint) hint.hidden=true; });
+})();
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
 </script>
 </body>
 </html>
