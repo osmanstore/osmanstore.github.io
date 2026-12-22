@@ -53,6 +53,24 @@ header.hero p.sub{margin:14px auto 0;max-width:600px;color:#d7f4f7;font-size:cla
 main{padding:26px 0 10px}
 .sec-head h2{margin:0;font-size:clamp(19px,4.8vw,24px)}
 .sec-head p{margin:6px 0 18px;color:var(--ink-soft);font-size:14.5px}
+.sortbar{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 16px;width:max-content;max-width:100%;box-shadow:0 1px 4px rgba(13,27,42,.05)}
+.sortbtn{flex:1 1 auto;border:0;background:transparent;color:var(--teal-dark);font-family:inherit;font-weight:800;font-size:13.5px;line-height:1.2;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.sortbtn:hover{background:#e8f7fb}
+.sortbtn.is-on{background:var(--teal-dark);color:#fff}
+.sortbtn.is-on:hover{background:var(--teal-dark)}
+.sortbtn:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:2px}
+@media(max-width:430px){.sortbar{width:100%}.sortbtn{font-size:12.8px;padding:8px 8px}}
+.chargers{padding:26px 0 10px}
+.empty{background:var(--panel);border:1px dashed #b9d9e6;border-radius:18px;padding:26px 18px;text-align:center;box-shadow:0 2px 10px rgba(13,27,42,.05)}
+.empty-icon{font-size:26px;line-height:1}
+.empty-title{margin:8px 0 0;font-weight:800;font-size:16px;color:var(--ink)}
+.empty-sub{margin:6px 0 14px;color:var(--ink-soft);font-size:14px}
+.empty .wa{display:inline-block}
+@media(max-width:520px){
+  .cta-row{gap:8px}
+  .cta-row .cta{flex:1 1 100%;justify-content:center}
+  .cta-row .cta.ghost{flex:1 1 0;padding:11px 10px;font-size:15px}
+}
 .list{display:flex;flex-direction:column;gap:16px}
 .item{
   background:var(--panel); border:1px solid var(--line); border-radius:18px;
@@ -120,18 +138,23 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
     <p class="sub">كل جهاز بصورته ومواصفاته الكاملة وسعره. مختبر ومجهز، والتسليم يد بيد في القاهرة والجيزة.</p>
     <div class="cta-row">
       <a class="cta" href="https://wa.me/201066632062" rel="noopener">كلّمني على واتساب</a>
-      <a class="cta ghost" href="#list">شوف الأجهزة</a>
+      <a class="cta ghost" href="#list">اللابات المستعملة</a>
+      <a class="cta ghost" href="#chargers">شواحن اللابتوب</a>
     </div>
   </div>
 </header>
 
 <main class="wrap" id="list">
   <div class="sec-head">
-    <h2>الأجهزة المتاحة</h2>
+    <h2>اللابات المستعملة</h2>
     <p>اضغط على صورة أي جهاز تكبّرها، أو اضغط «اسأل على واتساب» والسؤال بيوصلني ومعاه اسم الجهاز وسعره.</p>
   </div>
-  <div class="list">
-      <article class="item">
+  <div class="sortbar" role="group" aria-label="ترتيب بالسعر" data-target="cards">
+    <button type="button" class="sortbtn is-on" data-sort="asc" aria-pressed="true">الأقل سعراً أولاً</button>
+    <button type="button" class="sortbtn" data-sort="desc" aria-pressed="false">الأعلى سعراً أولاً</button>
+  </div>
+  <div class="list" id="cards">
+      <article class="item" data-price="8000">
         <a class="shot" href="images/probook-650-g2.jpg" target="_blank" rel="noopener">
           <img src="images/probook-650-g2.jpg" alt="HP ProBook 650 G2 — 8,000 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -152,7 +175,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="15000">
         <a class="shot" href="images/inspiron-5567.jpg" target="_blank" rel="noopener">
           <img src="images/inspiron-5567.jpg" alt="Dell Inspiron 5567 — 15,000 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -173,7 +196,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="13000">
         <a class="shot" href="images/hp-15-bs0xx.jpg" target="_blank" rel="noopener">
           <img src="images/hp-15-bs0xx.jpg" alt="HP 15-bs0xx — 13,000 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -194,7 +217,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="8600">
         <a class="shot" href="images/latitude-5490.jpg" target="_blank" rel="noopener">
           <img src="images/latitude-5490.jpg" alt="Dell Latitude 5490 — 8,600 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -214,7 +237,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="8500">
         <a class="shot" href="images/revolve-810-g3.jpg" target="_blank" rel="noopener">
           <img src="images/revolve-810-g3.jpg" alt="HP Revolve 810 G3 Tablet — 8,500 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -233,7 +256,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="8000">
         <a class="shot" href="images/latitude-e6540.jpg" target="_blank" rel="noopener">
           <img src="images/latitude-e6540.jpg" alt="Dell Latitude E6540 — 8,000 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -254,7 +277,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="7500">
         <a class="shot" href="images/lenovo-g5080.jpg" target="_blank" rel="noopener">
           <img src="images/lenovo-g5080.jpg" alt="Lenovo G5080 — 7,500 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -275,7 +298,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="6500">
         <a class="shot" href="images/inspiron-5521.jpg" target="_blank" rel="noopener">
           <img src="images/inspiron-5521.jpg" alt="Dell Inspiron 5521 — 6,500 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -296,7 +319,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="6000">
         <a class="shot" href="images/elitebook-850-g1.jpg" target="_blank" rel="noopener">
           <img src="images/elitebook-850-g1.jpg" alt="HP EliteBook 850 G1 — 6,000 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -317,7 +340,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="6000">
         <a class="shot" href="images/elitebook-840-g2.jpg" target="_blank" rel="noopener">
           <img src="images/elitebook-840-g2.jpg" alt="HP EliteBook 840 G2 — 6,000 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -338,7 +361,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="6000">
         <a class="shot" href="images/e6430-i7.jpg" target="_blank" rel="noopener">
           <img src="images/e6430-i7.jpg" alt="Dell Latitude E6430 — Quad-Core i7 2.7GHz — 6,000 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -358,7 +381,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="5400">
         <a class="shot" href="images/latitude-3450.jpg" target="_blank" rel="noopener">
           <img src="images/latitude-3450.jpg" alt="Dell Latitude 3450 — 5,400 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -378,7 +401,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="5000">
         <a class="shot" href="images/latitude-e5440.jpg" target="_blank" rel="noopener">
           <img src="images/latitude-e5440.jpg" alt="Dell Latitude E5440 — 5,000 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -398,7 +421,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="4500">
         <a class="shot" href="images/e6430-i5-nvidia.jpg" target="_blank" rel="noopener">
           <img src="images/e6430-i5-nvidia.jpg" alt="Dell Latitude E6430 — i5 / Nvidia — 4,500 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -418,7 +441,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="4400">
         <a class="shot" href="images/fujitsu-ah530.jpg" target="_blank" rel="noopener">
           <img src="images/fujitsu-ah530.jpg" alt="Fujitsu LifeBook AH530 — 4,400 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -438,7 +461,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="4200">
         <a class="shot" href="images/pavilion-dv6.jpg" target="_blank" rel="noopener">
           <img src="images/pavilion-dv6.jpg" alt="HP Pavilion dv6 — 4,200 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -459,7 +482,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="3700">
         <a class="shot" href="images/elitebook-8440p.jpg" target="_blank" rel="noopener">
           <img src="images/elitebook-8440p.jpg" alt="HP EliteBook 8440p — 3,700 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -479,7 +502,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="3600">
         <a class="shot" href="images/e6410.jpg" target="_blank" rel="noopener">
           <img src="images/e6410.jpg" alt="Dell Latitude E6410 — 3,600 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -501,7 +524,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="3500">
         <a class="shot" href="images/e6430-i5-500.jpg" target="_blank" rel="noopener">
           <img src="images/e6430-i5-500.jpg" alt="Dell Latitude E6430 — i5 / 500GB — 3,500 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -521,7 +544,7 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           </div>
         </div>
       </article>
-      <article class="item">
+      <article class="item" data-price="2800">
         <a class="shot" href="images/pavilion-dv9000.jpg" target="_blank" rel="noopener">
           <img src="images/pavilion-dv9000.jpg" alt="HP Pavilion dv9000 — 2,800 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -545,6 +568,19 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
   </div>
 </main>
 
+<section class="wrap chargers" id="chargers">
+  <div class="sec-head">
+    <h2>شواحن اللابتوب</h2>
+    <p>شواحن بأسعار معلنة — اسأل عن أي موديل وأقولك متوفر ولا لأ.</p>
+  </div>
+  <div class="empty">
+    <div class="empty-icon" aria-hidden="true">⚡</div>
+    <p class="empty-title">لسه مفيش شواحن معروضة دلوقتي، قريباً</p>
+    <p class="empty-sub">لو محتاج شاحن معيّن، اسألني على واتساب وأقولك متاح ولا لأ وسعره.</p>
+    <a class="wa" href="https://wa.me/201066632062">اسأل على واتساب</a>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <p class="sig">Osman Store for used laptop</p>
@@ -552,5 +588,40 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
     <p>المواصفات المكتوبة على كل جهاز هي مواصفاته الفعلية. للمعاينة أو أي استفسار عن الحالة، كلّمني على واتساب.</p>
   </div>
 </footer>
+<script>
+(function(){
+  function priceOf(el){
+    var v=parseFloat(el.getAttribute('data-price'));
+    return isNaN(v)?Infinity:v;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.sortbar'), function(bar){
+    var list=document.getElementById(bar.getAttribute('data-target'));
+    if(!list) return;
+    var btns=Array.prototype.slice.call(bar.querySelectorAll('.sortbtn'));
+    var items=Array.prototype.slice.call(list.querySelectorAll('.item'));
+    if(!items.length) return;
+    items.forEach(function(el,i){ el.setAttribute('data-i', i); });
+    function apply(dir){
+      var sorted=items.slice().sort(function(a,b){
+        var pa=priceOf(a), pb=priceOf(b);
+        if(pa===pb) return parseInt(a.getAttribute('data-i'),10)-parseInt(b.getAttribute('data-i'),10);
+        return dir==='desc' ? pb-pa : pa-pb;
+      });
+      var frag=document.createDocumentFragment();
+      sorted.forEach(function(el){ frag.appendChild(el); });
+      list.appendChild(frag);
+      btns.forEach(function(b){
+        var on=b.getAttribute('data-sort')===dir;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on?'true':'false');
+      });
+    }
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){ apply(b.getAttribute('data-sort')); });
+    });
+    apply('asc');
+  });
+})();
+</script>
 </body>
 </html>
