@@ -61,6 +61,17 @@ main{padding:26px 0 10px}
 .sortbtn:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:2px}
 @media(max-width:430px){.sortbar{width:100%}.sortbtn{font-size:12.8px;padding:8px 8px}}
 .chargers{padding:26px 0 10px}
+/* charger cards: compact tiles, three across on desktop */
+.chargers .list{display:grid;grid-template-columns:1fr;gap:14px}
+.chargers .item{display:flex;flex-direction:column;padding:12px;gap:12px}
+.chargers .item .shot{width:100%}
+.chargers .item .info{display:flex;flex-direction:column;justify-content:flex-start;min-height:0}
+.chargers .item .model{font-size:17px;line-height:1.35;margin:0 0 4px}
+.chargers .item .specs li{font-size:14px;padding:1px 0}
+.chargers .item .buy{flex-direction:column;align-items:stretch;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.chargers .item .wa{text-align:center;padding:10px 12px}
+@media(min-width:700px){.chargers .list{grid-template-columns:repeat(3,1fr);gap:16px}}
+
 .empty{background:var(--panel);border:1px dashed #b9d9e6;border-radius:18px;padding:26px 18px;text-align:center;box-shadow:0 2px 10px rgba(13,27,42,.05)}
 .empty-icon{font-size:26px;line-height:1}
 .empty-title{margin:8px 0 0;font-weight:800;font-size:16px;color:var(--ink)}
@@ -79,9 +90,6 @@ main{padding:26px 0 10px}
 }
 @media(min-width:700px){
   .item{grid-template-columns:320px 1fr; align-items:stretch; padding:16px}
-}
-@media(min-width:700px){
-  .chargers .item{grid-template-columns:250px 1fr}
 }
 .shot{display:block; border-radius:12px; overflow:hidden; background:#f6fafd; border:1px solid var(--line)}
 .shot img{display:block; width:100%; height:auto}
