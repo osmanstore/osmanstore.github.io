@@ -83,7 +83,7 @@ main{padding:26px 0 10px}
 .tab.is-on{background:var(--teal-dark);color:#fff;box-shadow:0 4px 12px rgba(14,116,144,.30)}
 .tab.is-on .n{background:rgba(255,255,255,.22);color:#fff}
 .tab:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:2px}
-@media(max-width:430px){.tab{font-size:12.4px;min-height:50px;gap:4px;padding:8px 6px;white-space:nowrap}.tab .n{font-size:10.5px;padding:0 5px;min-width:19px}}
+@media(max-width:430px){.tab{font-size:11.2px;min-height:48px;gap:3px;padding:7px 4px;white-space:nowrap;min-width:0}.tab .n{font-size:9.5px;padding:0 4px;min-width:15px}}
 [hidden]{display:none!important}
 .secfoot{display:flex;justify-content:center;padding:22px 0 30px}
 .homebtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:11px 26px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--teal-dark);font-family:inherit;font-weight:800;font-size:16.5px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 14px rgba(13,27,42,.08);transition:background .15s ease,box-shadow .15s ease,transform .1s ease}
@@ -102,8 +102,9 @@ main{padding:26px 0 10px}
 .chargers .list{display:grid;grid-template-columns:1fr;gap:14px}
 .chargers .item{display:flex;flex-direction:column;padding:12px;gap:12px}
 .chargers .item .shot{width:100%}
-.chargers .item .info{display:flex;flex-direction:column;justify-content:flex-start;min-height:0}
+.chargers .item .info{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;flex:1}
 .chargers .item .model{font-size:17px;line-height:1.35;margin:0 0 4px}
+.chargers .item .model .sub{display:block;font-size:14.5px;font-weight:800;line-height:1.4;margin-top:3px;white-space:nowrap}
 .chargers .item .specs li{font-size:14px;padding:1px 0}
 .chargers .item .buy{flex-direction:column;align-items:stretch;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .chargers .item .wa{text-align:center;padding:10px 12px}
@@ -759,16 +760,16 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
   <div class="list" id="charger-cards">
       <article class="item" data-price="300">
         <a class="shot" href="images/hp-charger-old.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-charger-old.jpg" alt="HP Charger (Old model) — 65 Watt — ٣٠٠ جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-charger-old.jpg" alt="HP Charger — مخصص للموديلات القديمة — 65 Watt — ٣٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
-          <h2 class="model">HP Charger (Old model)</h2>
+          <h2 class="model">HP Charger<span class="sub">مخصص للموديلات القديمة</span></h2>
           <ul class="specs">
           <li><span dir="ltr">65 Watt</span></li>
           <li>High copy</li>
           </ul>
           <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%28Old%20model%29%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%E2%80%94%20%D9%85%D8%AE%D8%B5%D8%B5%20%D9%84%D9%84%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
             <button type="button" class="homebtn homebtn-sm" data-home>
@@ -780,16 +781,16 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
       </article>
       <article class="item" data-price="300">
         <a class="shot" href="images/hp-charger-new.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-charger-new.jpg" alt="HP Charger (New model) — 65 Watt — ٣٠٠ جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-charger-new.jpg" alt="HP Charger — مخصص للموديلات الجديدة — 65 Watt — ٣٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
-          <h2 class="model">HP Charger (New model)</h2>
+          <h2 class="model">HP Charger<span class="sub">مخصص للموديلات الجديدة</span></h2>
           <ul class="specs">
           <li><span dir="ltr">65 Watt</span></li>
           <li>High copy</li>
           </ul>
           <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%28New%20model%29%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Charger%20%E2%80%94%20%D9%85%D8%AE%D8%B5%D8%B5%20%D9%84%D9%84%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
             <button type="button" class="homebtn homebtn-sm" data-home>
