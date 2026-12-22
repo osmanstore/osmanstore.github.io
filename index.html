@@ -32,9 +32,9 @@ header.hero{
 }
 header.hero .towers{position:absolute;inset:auto 0 0 0;height:130px;opacity:.16;pointer-events:none}
 header.hero .wrap{position:relative}
-header.hero h1{margin:0;font-size:clamp(26px,7vw,42px);font-weight:800;letter-spacing:-.5px;line-height:1.25}
-header.hero h1 span{color:#a5f3fc}
-header.hero p.sub{margin:10px auto 0;max-width:600px;color:#d7f4f7;font-size:clamp(14px,3.6vw,17px)}
+header.hero h1.brand{margin:0;font-family:'Montserrat','Cairo',sans-serif;font-size:clamp(34px,9vw,58px);font-weight:900;letter-spacing:-1px;line-height:1.1;color:#fff}
+header.hero .tagline{margin:10px 0 0;color:#a5f3fc;font-size:clamp(15px,4vw,20px);font-weight:700;line-height:1.45}
+header.hero p.sub{margin:14px auto 0;max-width:600px;color:#d7f4f7;font-size:clamp(14px,3.6vw,17px)}
 .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .cta{
   display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0a5f6b;
@@ -104,7 +104,8 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
     </g>
   </svg>
   <div class="wrap">
-    <h1>لابتوبات مستعملة <span>جاهزة للعمل</span></h1>
+    <h1 class="brand">Osman Store</h1>
+    <p class="tagline">لابات مستعملة بضمان استبدال او ارجاع</p>
     <p class="sub">كل جهاز بصورته ومواصفاته الكاملة وسعره. مختبر ومجهز، والتسليم يد بيد في القاهرة والجيزة.</p>
     <div class="cta-row">
       <a class="cta" href="https://wa.me/201066632062" rel="noopener">كلّمني على واتساب</a>
@@ -449,27 +450,6 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         </div>
       </article>
       <article class="item">
-        <a class="shot" href="images/pavilion-dv9000.jpg" target="_blank" rel="noopener">
-          <img src="images/pavilion-dv9000.jpg" alt="HP Pavilion dv9000 — 2,800 جنيه" width="892" height="1288" loading="lazy">
-        </a>
-        <div class="info">
-          <h2 class="model">HP Pavilion dv9000</h2>
-          <ul class="specs">
-          <li>Core 2 Duo 1.6GHz · 2MB cache</li>
-          <li>RAM 4GB</li>
-          <li>HDD 320GB</li>
-          <li>Nvidia 256MB</li>
-          <li>Screen 17&quot; HD</li>
-          <li>Battery new</li>
-          </ul>
-        <p class="gifts">🎁 Wireless mouse</p>
-          <div class="buy">
-            <span class="price">2,800<span class="cur">جنيه</span></span>
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Pavilion%20dv9000%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%282%2C800%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
-          </div>
-        </div>
-      </article>
-      <article class="item">
         <a class="shot" href="images/elitebook-8440p.jpg" target="_blank" rel="noopener">
           <img src="images/elitebook-8440p.jpg" alt="HP EliteBook 8440p — 3,700 جنيه" width="892" height="1288" loading="lazy">
         </a>
@@ -528,6 +508,27 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
           <div class="buy">
             <span class="price">3,500<span class="cur">جنيه</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20i5%20/%20500GB%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%283%2C500%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+        </div>
+      </article>
+      <article class="item">
+        <a class="shot" href="images/pavilion-dv9000.jpg" target="_blank" rel="noopener">
+          <img src="images/pavilion-dv9000.jpg" alt="HP Pavilion dv9000 — 2,800 جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">HP Pavilion dv9000</h2>
+          <ul class="specs">
+          <li>Core 2 Duo 1.6GHz · 2MB cache</li>
+          <li>RAM 4GB</li>
+          <li>HDD 320GB</li>
+          <li>Nvidia 256MB</li>
+          <li>Screen 17&quot; HD</li>
+          <li>Battery new</li>
+          </ul>
+        <p class="gifts">🎁 Wireless mouse</p>
+          <div class="buy">
+            <span class="price">2,800<span class="cur">جنيه</span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Pavilion%20dv9000%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%282%2C800%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
         </div>
       </article>
