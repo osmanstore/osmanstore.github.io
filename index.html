@@ -61,8 +61,8 @@ header.hero p.sub{margin:14px auto 0;max-width:600px;color:#d7f4f7;font-size:cla
   box-shadow:0 6px 18px rgba(0,0,0,.12);
 }
 .cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);box-shadow:none}
-.installbtn{gap:8px;border:1px solid rgba(255,255,255,.55)}
-.installbtn svg{width:18px;height:18px;flex:none}
+.installbtn,.sharebtn{gap:8px;border:1px solid rgba(255,255,255,.55)}
+.installbtn svg,.sharebtn svg{width:18px;height:18px;flex:none}
 .installhint{margin:12px auto 0;max-width:520px;color:#d7f4f7;font-size:13.5px;line-height:1.5;background:rgba(4,26,36,.30);border-radius:12px;padding:9px 14px}
 main{padding:26px 0 10px}
 .sec-head h2{margin:0;font-size:clamp(19px,4.8vw,24px)}
@@ -192,8 +192,13 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>
         ثبّت التطبيق
       </button>
+      <button type="button" class="cta ghost sharebtn" id="shareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>
+        مشاركة
+      </button>
     </div>
     <p class="installhint" id="installHint" hidden>من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+    <p class="installhint" id="shareHint" hidden></p>
   </div>
 </header>
 
@@ -1086,6 +1091,25 @@ footer .sig{color:var(--ink);font-weight:800;font-size:15px;margin:0 0 6px}
     if(hint) hint.hidden=!hint.hidden;
   });
   window.addEventListener('appinstalled', function(){ btn.hidden=true; if(hint) hint.hidden=true; });
+})();
+(function(){
+  var btn=document.getElementById('shareBtn'), hint=document.getElementById('shareHint'), t=null;
+  if(!btn) return;
+  var url=location.origin+location.pathname;
+  var title='Osman Store — لابتوب مستعملة بمواصفات كاملة وأسعار معلنة';
+  function say(msg){ if(!hint) return; hint.textContent=msg; hint.hidden=false; clearTimeout(t); t=setTimeout(function(){hint.hidden=true;},3000); }
+  function wa(){ window.open('https://wa.me/?text='+encodeURIComponent(title+'\n'+url),'_blank','noopener'); }
+  function copy(){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ say('تم نسخ رابط الموقع'); }, wa); } else { wa(); } }
+  btn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:title, text:title, url:url}).catch(function(err){
+        if(err && err.name==='AbortError') return;
+        copy();
+      });
+      return;
+    }
+    copy();
+  });
 })();
 if('serviceWorker' in navigator){
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
