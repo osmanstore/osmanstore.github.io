@@ -301,6 +301,18 @@ footer{margin-top:36px;padding:28px 0 44px}
 .addbtn.pop{animation:addPop .34s var(--ease-out)}
 @keyframes addPop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
 
+/* cart: floating button, fixed at every scroll position */
+header.hero .cartbtn{
+  position:fixed; top:auto; bottom:16px; left:16px; z-index:60;
+  padding:10px 15px; min-height:46px;
+  background:#fff; color:#0e7490; border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 10px 26px rgba(4,26,36,.26),0 2px 6px rgba(4,26,36,.14);
+}
+@media(max-width:560px){
+  header.hero .cartbtn{padding:9px 13px; min-height:44px; bottom:14px; left:14px}
+  .carttoast{bottom:76px}
+}
+body{padding-bottom:70px}
 /* cart */
 header.hero .cartbtn{transition:transform var(--t-1) var(--ease-std),box-shadow var(--t-2) var(--ease-out),background var(--t-1)}
 header.hero .cartbtn:active{transform:scale(.95)}
