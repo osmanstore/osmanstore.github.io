@@ -45,6 +45,9 @@ header.hero{
   padding:38px 0 34px; text-align:center;
 }
 header.hero .hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background-image:url(images/hero-bg.jpg);background-size:cover;background-position:center 42%;background-repeat:no-repeat}
+header.hero .hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+@media(max-width:699px){header.hero .hero-video{object-position:36% 40%}}
+@media(prefers-reduced-motion:reduce){header.hero .hero-video{display:none}}
 header.hero .hero-scrim{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(60% 74% at 50% 44%,rgba(4,26,36,.42) 0%,rgba(4,26,36,0) 70%),linear-gradient(180deg,rgba(5,40,52,.34) 0%,rgba(8,66,80,.22) 45%,rgba(10,84,98,.34) 100%)}
 header.hero .towers{z-index:2}
 header.hero .wrap{z-index:3}
@@ -371,7 +374,9 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"/></svg>
     <span class="badge" id="cartBadge">٠</span>
   </button>
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <video class="hero-video" id="heroVideo" src="hero-bg.mp4" poster="hero-bg-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <svg class="towers" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
     <g fill="#a5f3fc">
