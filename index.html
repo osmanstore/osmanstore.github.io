@@ -1577,6 +1577,9 @@ if('serviceWorker' in navigator){
     var m=el.querySelector('.model'), s=el.querySelector('.specs'), g=el.querySelector('.gifts');
     return {el:el, t:norm((m?m.textContent:'')+' '+(s?s.textContent:'')+' '+(g?g.textContent:''))};
   });
+  var SYN={'شاحن':['charger'],'شواحن':['charger'],'رام':['ram'],'رامات':['ram'],'هارد':['hdd','hard'],
+           'بطاريه':['battery'],'لابتوب':['laptop'],'شاشه':['screen','display'],'ماوس':['mouse'],'كيبورد':['keyboard'],
+           'كاميرا':['camera'],'راوتر':['router'],'سويتش':['switch'],'فلاشه':['flash'],'كابل':['cable'],'طابعه':['printer']};
   var live=false, timer=null;
   function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function norm(s){
@@ -1601,13 +1604,13 @@ if('serviceWorker' in navigator){
     if(!keepValue) box.value='';
   }
   function apply(q){
-    var toks=norm(q).split(' ').filter(Boolean);
+    var toks=norm(q).split(' ').filter(Boolean).map(function(t){ return [t].concat(SYN[t]||[]); });
     if(!toks.length){ clearSearch(true); return; }
     live=true;
     var total=0, per={};
     cards.forEach(function(c){
       var ok=true;
-      for(var i=0;i<toks.length;i++){ if(c.t.indexOf(toks[i])<0){ ok=false; break; } }
+      for(var i=0;i<toks.length;i++){ var g=toks[i], hit=false; for(var j=0;j<g.length;j++){ if(c.t.indexOf(g[j])>=0){ hit=true; break; } } if(!hit){ ok=false; break; } }
       c.el.hidden=!ok;
       if(ok){ total++; var p=c.el.parentNode; while(p&&p!==document.body){ if(p.id&&(p.tagName==='MAIN'||p.tagName==='SECTION')){ per[p.id]=(per[p.id]||0)+1; break; } p=p.parentNode; } }
     });
