@@ -48,6 +48,7 @@ header.hero .hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:no
 header.hero .hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 72%}
 @media(max-width:699px){header.hero .hero-video{object-position:36% 50%}}
 @media(prefers-reduced-motion:reduce){header.hero .hero-video{display:none}}
+header.hero.video-on .towers{display:none}
 header.hero .hero-scrim{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(60% 74% at 50% 44%,rgba(4,26,36,.42) 0%,rgba(4,26,36,0) 70%),linear-gradient(180deg,rgba(5,40,52,.34) 0%,rgba(8,66,80,.22) 45%,rgba(10,84,98,.34) 100%)}
 header.hero .towers{z-index:2}
 header.hero .wrap{z-index:3}
@@ -248,7 +249,7 @@ header.hero a:focus-visible,header.hero button:focus-visible{outline-color:#a5f3
 
 /* hero */
 header.hero{padding:34px 0 32px;background:linear-gradient(165deg,#083b4a 0%,#0a566a 48%,#0d6d86 100%)}
-header.hero .hero-scrim{background:radial-gradient(58% 72% at 50% 40%,rgba(4,26,36,.50) 0%,rgba(4,26,36,.12) 66%,rgba(4,26,36,0) 100%),linear-gradient(180deg,rgba(4,26,36,.40) 0%,rgba(6,48,60,.22) 46%,rgba(8,64,78,.38) 100%)}
+header.hero .hero-scrim{background:radial-gradient(58% 74% at 50% 42%,rgba(3,20,28,.66) 0%,rgba(3,20,28,.34) 66%,rgba(3,20,28,.12) 100%),linear-gradient(180deg,rgba(3,18,26,.66) 0%,rgba(4,34,44,.48) 46%,rgba(6,52,64,.62) 100%)}
 header.hero h1.brand{font-size:clamp(36px,9vw,62px);letter-spacing:-1.4px;text-shadow:0 2px 26px rgba(2,20,28,.45)}
 header.hero .tagline{color:#c9f6ff;font-weight:600;letter-spacing:.2px;margin-top:12px;font-size:clamp(15px,4vw,21px)}
 @media(max-width:699px){header.hero{padding:30px 0 28px}}
@@ -1642,7 +1643,12 @@ if('serviceWorker' in navigator){
   try{
     var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var save=(navigator.connection&&navigator.connection.saveData);
-    if(rm||save){ v.removeAttribute('autoplay'); v.pause(); v.preload='none'; }
+    var hero=v.parentNode&&v.parentNode.parentNode;
+    function on(){ if(hero) hero.classList.add('video-on'); }
+    function off(){ if(hero) hero.classList.remove('video-on'); }
+    v.addEventListener('playing', on);
+    v.addEventListener('error', off);
+    if(rm||save){ v.removeAttribute('autoplay'); v.pause(); v.preload='none'; off(); }
   }catch(e){}
 })();
 </script>
