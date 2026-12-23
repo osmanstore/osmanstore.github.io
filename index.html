@@ -320,7 +320,7 @@ header.hero .cartbtn.has .badge{display:inline-flex}
       </article>
       <article class="item" data-price="15000">
         <a class="shot" href="images/inspiron-5567.jpg" target="_blank" rel="noopener">
-          <img src="images/inspiron-5567.jpg" alt="Dell Inspiron 5567 — ١٥.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/inspiron-5567.jpg" alt="Dell Inspiron 5567 — ١٥٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">Dell Inspiron 5567</h2>
@@ -334,7 +334,7 @@ header.hero .cartbtn.has .badge{display:inline-flex}
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">١٥.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
+            <span class="pricebox"><span class="price">١٥٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Inspiron%205567%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A1%D9%A5.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -347,7 +347,7 @@ header.hero .cartbtn.has .badge{display:inline-flex}
       </article>
       <article class="item" data-price="13000">
         <a class="shot" href="images/hp-15-bs0xx.jpg" target="_blank" rel="noopener">
-          <img src="images/hp-15-bs0xx.jpg" alt="HP 15-bs0xx — ١٣.٠٠٠ جنيه" width="892" height="1288" loading="lazy">
+          <img src="images/hp-15-bs0xx.jpg" alt="HP 15-bs0xx — ١٣٠٠٠ جنيه" width="892" height="1288" loading="lazy">
         </a>
         <div class="info">
           <h2 class="model">HP 15-bs0xx</h2>
@@ -361,7 +361,7 @@ header.hero .cartbtn.has .badge{display:inline-flex}
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag + Windows 10 license</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">١٣.٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
+            <span class="pricebox"><span class="price">١٣٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%2015-bs0xx%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A1%D9%A3.%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -1217,7 +1217,7 @@ if('serviceWorker' in navigator){
   try{ var raw=JSON.parse(localStorage.getItem(KEY)||'{}'); if(raw && typeof raw==='object'){ items=raw; } }catch(e){ items={}; }
 
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
-  function money(n){ var s=String(n); return s.length===5 ? ar(s.slice(0,2))+'.'+ar(s.slice(2)) : ar(s); }
+  function money(n){ return ar(n); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(items)); }catch(e){} }
   function count(){ var c=0,k; for(k in items){ c+=items[k].qty; } return c; }
