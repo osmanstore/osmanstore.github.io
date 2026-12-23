@@ -1263,7 +1263,7 @@ if('serviceWorker' in navigator){
   function syncButtons(){
     var btns=document.querySelectorAll('.addbtn'), i, b, it;
     for(i=0;i<btns.length;i++){ b=btns[i]; it=items[b.getAttribute('data-id')];
-      if(it){ b.className='addbtn is-in'; b.textContent='إضافة للسلة · '+ar(it.qty); b.setAttribute('aria-label','في السلة: '+it.name+' — اضغط تزيد واحد'); }
+      if(it){ b.className='addbtn is-in'; b.textContent='إضافة للسلة ('+ar(it.qty)+')'; b.setAttribute('aria-label','في السلة: '+it.name+' — اضغط تزيد واحد'); }
       else { b.className='addbtn'; b.textContent='إضافة للسلة'; b.setAttribute('aria-label','أضف للسلة: '+(b.getAttribute('data-name')||'')); }
     }
   }
