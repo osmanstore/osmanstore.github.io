@@ -55,10 +55,10 @@ header.hero .tagline{margin:10px 0 0;color:#a5f3fc;font-size:clamp(15px,4vw,20px
 header.hero p.sub{margin:14px auto 0;max-width:600px;color:#d7f4f7;font-size:clamp(14px,3.6vw,17px)}
 /* hero illustration: a laptop opening, screen lighting up */
 .hero-grid{display:flex;flex-direction:column;align-items:center;gap:0}
-.hero-art{align-self:flex-start;width:min(210px,40%);margin-inline-start:7%;margin-bottom:4px;line-height:0;filter:drop-shadow(0 6px 14px rgba(3,22,30,.35))}
+.hero-art{align-self:flex-start;width:min(190px,38%);margin-inline-start:7%;margin-bottom:2px;line-height:0;filter:drop-shadow(0 6px 14px rgba(3,22,30,.35))}
 .hero-art svg{width:100%;height:auto;display:block}
 .hero-copy{min-width:0;width:100%}
-@media(max-width:699px){.hero-art{width:min(146px,42%);margin-inline-start:3%}}
+@media(max-width:699px){.hero-art{width:min(124px,38%);margin-inline-start:3%}}
 @media (prefers-reduced-motion: no-preference){
   .la-lid{transform-box:fill-box;transform-origin:50% 100%;animation:laOpen 1.5s cubic-bezier(.2,.8,.25,1) both}
   @keyframes laOpen{0%{transform:scaleY(.06)}70%{transform:scaleY(1.03)}100%{transform:scaleY(1)}}
@@ -246,6 +246,111 @@ header.hero .cartbtn.has .badge{display:inline-flex}
 .carttoast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .carttoast span{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .carttoast button{border:0;background:#fff;color:#0b4f60;font-family:inherit;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+
+/* ================= modern UI layer ================= */
+:root{
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-std:cubic-bezier(.22,.61,.36,1);
+  --t-1:150ms;--t-2:240ms;--t-3:460ms;
+  --sh-1:0 1px 2px rgba(13,27,42,.05),0 2px 10px rgba(13,27,42,.06);
+  --sh-2:0 12px 30px rgba(9,54,70,.13),0 3px 8px rgba(13,27,42,.06);
+}
+body{line-height:1.65}
+.wrap{padding:0 18px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:3px}
+header.hero a:focus-visible,header.hero button:focus-visible{outline-color:#a5f3fc}
+
+/* hero */
+header.hero{padding:34px 0 32px;background:linear-gradient(165deg,#083b4a 0%,#0a566a 48%,#0d6d86 100%)}
+header.hero .hero-scrim{background:radial-gradient(58% 72% at 50% 40%,rgba(4,26,36,.50) 0%,rgba(4,26,36,.12) 66%,rgba(4,26,36,0) 100%),linear-gradient(180deg,rgba(4,26,36,.40) 0%,rgba(6,48,60,.22) 46%,rgba(8,64,78,.38) 100%)}
+header.hero h1.brand{font-size:clamp(36px,9vw,62px);letter-spacing:-1.4px;text-shadow:0 2px 26px rgba(2,20,28,.45)}
+header.hero .tagline{color:#c9f6ff;font-weight:600;letter-spacing:.2px;margin-top:12px;font-size:clamp(15px,4vw,21px)}
+.hero-art{filter:drop-shadow(0 8px 18px rgba(3,22,30,.42))}
+@media(max-width:699px){header.hero{padding:30px 0 28px}}
+.cta{transition:transform var(--t-1) var(--ease-std),box-shadow var(--t-2) var(--ease-out),background var(--t-1) var(--ease-std)}
+.cta.ghost{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media(hover:hover){
+  .cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.24)}
+  .cta.ghost:hover{background:rgba(255,255,255,.16)}
+}
+.cta:active{transform:translateY(0) scale(.985)}
+
+/* sticky nav */
+.tabbar-wrap{transition:box-shadow var(--t-2) var(--ease-out),background var(--t-2) var(--ease-out)}
+.tabbar-wrap.is-stuck{box-shadow:0 8px 26px rgba(9,54,70,.13);background:rgba(238,244,249,.88)}
+.tabbar{border-radius:18px;padding:7px;box-shadow:var(--sh-1)}
+.tab{border-radius:13px;transition:background var(--t-1) var(--ease-std),color var(--t-1) var(--ease-std),box-shadow var(--t-2) var(--ease-out),transform var(--t-1) var(--ease-std)}
+.tab.is-on{background:linear-gradient(180deg,#0891b2 0%,#0e7490 100%);box-shadow:0 6px 16px rgba(14,116,144,.34),inset 0 1px 0 rgba(255,255,255,.22)}
+@media(hover:hover){
+  .tab:not(.is-on):hover{background:#eaf7fb;transform:translateY(-1px)}
+  .tab.is-on:hover{transform:none}
+}
+
+/* rhythm */
+main{padding:32px 0 14px}
+.sec-head h2{position:relative;padding-bottom:12px;letter-spacing:-.3px}
+.sec-head h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:46px;height:3px;border-radius:3px;background:linear-gradient(90deg,#0891b2,#22d3ee)}
+.sec-head p{margin:10px 0 20px;line-height:1.75;color:#3f566e}
+.sortbar{box-shadow:var(--sh-1);border-radius:999px}
+.sortbtn{transition:background var(--t-1) var(--ease-std),color var(--t-1) var(--ease-std),box-shadow var(--t-2)}
+.sortbtn.is-on{background:linear-gradient(180deg,#0891b2,#0e7490);box-shadow:0 4px 12px rgba(14,116,144,.28)}
+.list{gap:18px}
+.chargers{padding:30px 0 12px}
+footer{margin-top:36px;padding:28px 0 44px}
+
+/* cards */
+.item{border-radius:20px;box-shadow:var(--sh-1);transition:transform var(--t-2) var(--ease-out),box-shadow var(--t-2) var(--ease-out),border-color var(--t-2) var(--ease-out)}
+.item:focus-within{box-shadow:var(--sh-2);border-color:#a9dbe8}
+.shot img{transition:transform var(--t-3) var(--ease-out)}
+@media(hover:hover){
+  .item:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:#c7e6ef}
+  .item:hover .shot img{transform:scale(1.035)}
+}
+.model{letter-spacing:-.3px}
+.specs li{padding:3px 0}
+.price{letter-spacing:0}
+.wa{background:linear-gradient(180deg,#0891b2,#0d6d86);transition:transform var(--t-1) var(--ease-std),box-shadow var(--t-2) var(--ease-out),filter var(--t-1)}
+@media(hover:hover){.wa:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(8,145,178,.32);filter:saturate(1.05)}}
+.wa:active{transform:translateY(0) scale(.98)}
+.homebtn{transition:background var(--t-1),box-shadow var(--t-2) var(--ease-out),transform var(--t-1) var(--ease-std)}
+@media(hover:hover){.homebtn:hover{transform:translateY(-1px)}}
+.addbtn{transition:transform var(--t-1) var(--ease-std),background var(--t-1),color var(--t-1),border-color var(--t-1),box-shadow var(--t-2) var(--ease-out)}
+@media(hover:hover){.addbtn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(13,27,42,.18)}}
+.addbtn:active{transform:scale(.95)}
+.addbtn.pop{animation:addPop .34s var(--ease-out)}
+@keyframes addPop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+
+/* cart */
+header.hero .cartbtn{transition:transform var(--t-1) var(--ease-std),box-shadow var(--t-2) var(--ease-out),background var(--t-1)}
+header.hero .cartbtn:active{transform:scale(.95)}
+header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
+@keyframes badgePop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+.cartpanel{border-top-right-radius:18px;border-bottom-right-radius:18px;transition:transform var(--t-3) var(--ease-out)}
+.orderbtn{background:linear-gradient(180deg,#0891b2,#0d6d86);transition:transform var(--t-1) var(--ease-std),box-shadow var(--t-2) var(--ease-out)}
+@media(hover:hover){.orderbtn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(8,145,178,.3)}}
+.qbtn{transition:background var(--t-1),transform var(--t-1)}
+.qbtn:active{transform:scale(.94)}
+
+/* scroll reveal (class added by script) */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity var(--t-3) var(--ease-out),transform var(--t-3) var(--ease-out);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+
+/* entrance */
+@media (prefers-reduced-motion: no-preference){
+  .hero-art,.hero-copy>*{animation:heroIn .62s var(--ease-out) both}
+  .hero-art{animation-delay:.04s}
+  .hero-copy h1.brand{animation-delay:.10s}
+  .hero-copy .tagline{animation-delay:.18s}
+  .hero-copy .cta-row{animation-delay:.26s}
+  .hero-copy .installhint{animation-delay:.32s}
+  @keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .tabbar{animation:heroIn .52s var(--ease-out) .30s both}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal,.reveal.in{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
 </style>
 </head>
 <body>
@@ -1417,6 +1522,54 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', function(){ inject(); });
 })();
 
+</script>
+
+<script>
+/* modern UI layer: sticky nav, scroll reveal, micro-interactions */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{
+    var bar=document.querySelector('.tabbar-wrap');
+    if(bar){
+      var last=null, tick=false;
+      var upd=function(){
+        var y=window.pageYOffset||document.documentElement.scrollTop;
+        var on=y>64;
+        if(on!==last){ last=on; bar.classList.toggle('is-stuck', on); }
+        tick=false;
+      };
+      window.addEventListener('scroll', function(){ if(!tick){ tick=true; window.requestAnimationFrame(upd); } }, {passive:true});
+      upd();
+    }
+  }catch(e){}
+  try{
+    if(!reduce && 'IntersectionObserver' in window){
+      var els=[].slice.call(document.querySelectorAll('.sec-head,.sortbar,.secfoot,.empty,article.item'));
+      [].forEach.call(document.querySelectorAll('.list'), function(list){
+        [].forEach.call(list.querySelectorAll('article.item'), function(el,i){ el.style.setProperty('--d', Math.min(i,6)*45+'ms'); });
+      });
+      els.forEach(function(el){ el.classList.add('reveal'); });
+      try{
+        var io=new IntersectionObserver(function(entries){
+          entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, {rootMargin:'0px 0px -6% 0px', threshold:0.06});
+        els.forEach(function(el){ io.observe(el); });
+      }catch(err){ els.forEach(function(el){ el.classList.remove('reveal'); }); }
+    }
+  }catch(e){}
+  document.addEventListener('click', function(e){
+    var t=e.target, b=(t&&t.closest)?t.closest('.addbtn'):null;
+    if(!b) return;
+    window.requestAnimationFrame(function(){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); });
+  }, false);
+  var badge=document.getElementById('cartBadge');
+  if(badge && window.MutationObserver){
+    new MutationObserver(function(){
+      if(reduce) return;
+      badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+    }).observe(badge,{childList:true,characterData:true,subtree:true});
+  }
+})();
 </script>
 </body>
 </html>
