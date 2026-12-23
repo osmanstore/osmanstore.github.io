@@ -53,24 +53,6 @@ header.hero .wrap{position:relative}
 header.hero h1.brand{margin:0;font-family:'Montserrat','Cairo',sans-serif;font-size:clamp(34px,9vw,58px);font-weight:900;letter-spacing:-1px;line-height:1.1;color:#fff}
 header.hero .tagline{margin:10px 0 0;color:#a5f3fc;font-size:clamp(15px,4vw,20px);font-weight:700;line-height:1.45}
 header.hero p.sub{margin:14px auto 0;max-width:600px;color:#d7f4f7;font-size:clamp(14px,3.6vw,17px)}
-/* hero illustration: a laptop opening, screen lighting up */
-.hero-grid{display:flex;flex-direction:column;align-items:center;gap:0}
-.hero-art{align-self:flex-start;width:min(190px,38%);margin-inline-start:7%;margin-bottom:2px;line-height:0;filter:drop-shadow(0 6px 14px rgba(3,22,30,.35))}
-.hero-art svg{width:100%;height:auto;display:block}
-.hero-copy{min-width:0;width:100%}
-@media(max-width:699px){.hero-art{width:min(124px,38%);margin-inline-start:3%}}
-@media (prefers-reduced-motion: no-preference){
-  .la-lid{transform-box:fill-box;transform-origin:50% 100%;animation:laOpen 1.5s cubic-bezier(.2,.8,.25,1) both}
-  @keyframes laOpen{0%{transform:scaleY(.06)}70%{transform:scaleY(1.03)}100%{transform:scaleY(1)}}
-  .la-glow{filter:blur(9px);animation:laGlow 3.4s ease-in-out infinite}
-  @keyframes laGlow{0%,100%{opacity:.16}50%{opacity:.42}}
-  .la-cursor{animation:laBlink 1.1s steps(1,end) infinite}
-  @keyframes laBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
-  .la-sweep{animation:laSweep 5.6s ease-in-out infinite;animation-delay:1.6s}
-  @keyframes laSweep{0%{transform:translateX(-40px);opacity:0}12%{opacity:.5}50%{opacity:.5}62%,100%{transform:translateX(150px);opacity:0}}
-  .la-line{animation:laLine 2.8s ease-in-out infinite}
-  @keyframes laLine{0%,100%{opacity:.45}50%{opacity:.95}}
-}
 .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .cta{
   display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0e7490;
@@ -265,7 +247,6 @@ header.hero{padding:34px 0 32px;background:linear-gradient(165deg,#083b4a 0%,#0a
 header.hero .hero-scrim{background:radial-gradient(58% 72% at 50% 40%,rgba(4,26,36,.50) 0%,rgba(4,26,36,.12) 66%,rgba(4,26,36,0) 100%),linear-gradient(180deg,rgba(4,26,36,.40) 0%,rgba(6,48,60,.22) 46%,rgba(8,64,78,.38) 100%)}
 header.hero h1.brand{font-size:clamp(36px,9vw,62px);letter-spacing:-1.4px;text-shadow:0 2px 26px rgba(2,20,28,.45)}
 header.hero .tagline{color:#c9f6ff;font-weight:600;letter-spacing:.2px;margin-top:12px;font-size:clamp(15px,4vw,21px)}
-.hero-art{filter:drop-shadow(0 8px 18px rgba(3,22,30,.42))}
 @media(max-width:699px){header.hero{padding:30px 0 28px}}
 .cta{transition:transform var(--t-1) var(--ease-std),box-shadow var(--t-2) var(--ease-out),background var(--t-1) var(--ease-std)}
 .cta.ghost{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -337,8 +318,7 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
 
 /* entrance */
 @media (prefers-reduced-motion: no-preference){
-  .hero-art,.hero-copy>*{animation:heroIn .62s var(--ease-out) both}
-  .hero-art{animation-delay:.04s}
+  .hero-copy>*{animation:heroIn .62s var(--ease-out) both}
   .hero-copy h1.brand{animation-delay:.10s}
   .hero-copy .tagline{animation-delay:.18s}
   .hero-copy .cta-row{animation-delay:.26s}
@@ -377,43 +357,7 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
       <rect x="1106" y="58" width="44" height="62"/>
     </g>
   </svg>
-  <div class="wrap hero-grid">
-    <div class="hero-art" aria-hidden="true">
-      <svg class="laptop-anim" viewBox="0 0 240 150" role="img" aria-label="لابتوب بيفتح وشاشته بتنور">
-        <defs>
-          <linearGradient id="laScreen" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#a5f3fc"/><stop offset="1" stop-color="#22d3ee"/>
-          </linearGradient>
-          <linearGradient id="laSweepG" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-            <stop offset=".5" stop-color="#ffffff" stop-opacity=".55"/>
-            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-          </linearGradient>
-          <clipPath id="laScreenClip"><rect x="56" y="30" width="128" height="66" rx="4"/></clipPath>
-        </defs>
-        <ellipse cx="120" cy="141" rx="84" ry="4.5" fill="#04222c" opacity=".28"/>
-        <ellipse class="la-glow" cx="120" cy="72" rx="74" ry="54" fill="#22d3ee" opacity=".2"/>
-        <g class="la-lid">
-          <rect x="48" y="22" width="144" height="82" rx="7" fill="#0b3f50" stroke="#22d3ee" stroke-width="2.5"/>
-          <rect x="56" y="30" width="128" height="66" rx="4" fill="url(#laScreen)"/>
-          <g clip-path="url(#laScreenClip)">
-            <rect class="la-line" x="64" y="42" width="58" height="4" rx="2" fill="#0b3f50" opacity=".5"/>
-            <rect class="la-line" x="64" y="53" width="74" height="4" rx="2" fill="#0b3f50" opacity=".42" style="animation-delay:-1.3s"/>
-            <rect class="la-line" x="64" y="64" width="40" height="4" rx="2" fill="#0b3f50" opacity=".48" style="animation-delay:-2.1s"/>
-            <rect class="la-cursor" x="108" y="64" width="4.5" height="4" rx="2" fill="#0b3f50"/>
-            <rect class="la-sweep" x="46" y="30" width="34" height="66" fill="url(#laSweepG)" opacity="0"/>
-          </g>
-          <circle cx="120" cy="26" r="1.7" fill="#a5f3fc" opacity=".55"/>
-        </g>
-        <path d="M48 104 L192 104 L206 132 L34 132 Z" fill="#0e7490" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M60 108 L180 108 L189 126 L51 126 Z" fill="#0b3f50" opacity=".55"/>
-        <rect x="70" y="112" width="100" height="2.2" rx="1.1" fill="#a5f3fc" opacity=".22"/>
-        <rect x="66" y="117" width="108" height="2.2" rx="1.1" fill="#a5f3fc" opacity=".18"/>
-        <path d="M106 128 L134 128 L136 132 L104 132 Z" fill="#a5f3fc" opacity=".3"/>
-        <rect x="34" y="132" width="172" height="5" rx="2.5" fill="#0891b2"/>
-      </svg>
-    </div>
-    <div class="hero-copy">
+  <div class="wrap hero-copy">
     <h1 class="brand">Osman Store</h1>
     <p class="tagline">لابات مستعملة وجميع قطع غيار الكمبيوتر واللابتوب وإكسسوار المحمول</p>
     <div class="cta-row">
@@ -429,7 +373,6 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
     </div>
     <p class="installhint" id="installHint" hidden>من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
     <p class="installhint" id="shareHint" hidden></p>
-    </div>
   </div>
 </header>
 
