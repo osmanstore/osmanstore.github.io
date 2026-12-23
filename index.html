@@ -375,7 +375,7 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
     <span class="badge" id="cartBadge">٠</span>
   </button>
   <div class="hero-bg" aria-hidden="true">
-    <video class="hero-video" id="heroVideo" src="hero-bg.mp4" poster="hero-bg-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <video class="hero-video" id="heroVideo" src="hero-bg.mp4" poster="hero-bg-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <svg class="towers" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
@@ -1634,6 +1634,16 @@ if('serviceWorker' in navigator){
   clearBtn.addEventListener('click', function(){ clearSearch(); box.focus(); });
   if(resetBtn) resetBtn.addEventListener('click', function(){ clearSearch(); box.focus(); });
   if(bar) bar.addEventListener('click', function(){ if(live){ clearSearch(); } }, true);
+})();
+</script>
+<script>
+/* hero video: pause it for anyone who asked for less motion or is on a metered/slow connection */
+(function(){var v=document.getElementById('heroVideo');if(!v)return;
+  try{
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var save=(navigator.connection&&navigator.connection.saveData);
+    if(rm||save){ v.removeAttribute('autoplay'); v.pause(); v.preload='none'; }
+  }catch(e){}
 })();
 </script>
 </body>
