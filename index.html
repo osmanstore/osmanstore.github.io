@@ -90,10 +90,10 @@ main{padding:26px 0 10px}
 .homebtn:active{transform:translateY(1px)}
 .homebtn:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:2px}
 .homebtn svg{width:19px;height:19px;flex:none}
-.cardfoot{margin-top:10px;display:flex;justify-content:center}
+.cardfoot{margin-top:10px;display:flex;justify-content:center;align-items:center;gap:10px}
 .homebtn-sm{width:100%;max-width:220px;min-height:38px;padding:6px 14px;font-size:13.5px;border-radius:11px;gap:6px;border-color:rgba(14,116,144,.40);box-shadow:0 2px 8px rgba(13,27,42,.06)}
 .homebtn-sm svg{width:15px;height:15px}
-@media(max-width:430px){.homebtn-sm{max-width:none;min-height:40px;font-size:14px}}
+@media(max-width:430px){.homebtn-sm{max-width:none;min-height:40px;font-size:14px}.cardfoot{gap:8px}.addbtn{width:56px;height:56px;font-size:32px;border-radius:16px}}
 #list,#chargers,#hdd{scroll-margin-top:88px}
 @media(max-width:430px){.sortbar{width:100%}.sortbtn{font-size:12.8px;padding:8px 8px}}
 .chargers{padding:26px 0 10px}
@@ -179,15 +179,14 @@ header.hero .cartbtn .badge{
 header.hero .cartbtn.has .badge{display:inline-flex}
 .item{position:relative}
 .addbtn{
-  position:absolute; top:20px; right:20px; z-index:4;
-  width:40px;height:40px;border-radius:999px;border:1px solid rgba(14,116,144,.22);
-  background:#fff;color:#0e7490;font-family:inherit;font-size:22px;font-weight:800;line-height:1;
+  flex:none;width:60px;height:60px;border-radius:18px;border:2px solid rgba(14,116,144,.30);
+  background:#fff;color:#0e7490;font-family:inherit;font-size:34px;font-weight:800;line-height:1;
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 4px 14px rgba(13,27,42,.2);transition:background .15s ease,color .15s ease,transform .1s ease;
+  box-shadow:0 3px 12px rgba(13,27,42,.16);transition:background .15s ease,color .15s ease,transform .1s ease;
 }
 .addbtn:hover{background:#e8f7fb}
 .addbtn:active{transform:scale(.94)}
-.addbtn.is-in{background:#0891b2;color:#fff;border-color:#0891b2;font-size:15px}
+.addbtn.is-in{background:#0891b2;color:#fff;border-color:#0891b2;font-size:21px}
 .cartscrim{position:fixed;inset:0;background:rgba(4,26,36,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .cartscrim.open{opacity:1;pointer-events:auto}
 .cartpanel{
@@ -1283,7 +1282,7 @@ if('serviceWorker' in navigator){
       b.setAttribute('data-id',info.id); b.setAttribute('data-name',info.name);
       b.setAttribute('aria-label','أضف للسلة: '+info.name);
       (function(inf){ b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); add(inf); }); })(info);
-      art.appendChild(b);
+      (art.querySelector('.cardfoot')||art).appendChild(b);
     }
     syncButtons();
   }
