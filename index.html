@@ -343,6 +343,25 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
   .reveal,.reveal.in{opacity:1;transform:none;transition:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+
+/* quick search */
+.searchwrap{background:var(--bg);padding:16px 0 4px}
+.searchbox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 12px;height:48px;box-shadow:var(--sh-1);transition:box-shadow var(--t-2) var(--ease-out),border-color var(--t-1) var(--ease-std)}
+.searchbox:focus-within{border-color:#a9dbe8;box-shadow:0 0 0 3px rgba(34,211,238,.22),var(--sh-1)}
+.sicon{width:20px;height:20px;flex:none;color:var(--teal-dark);opacity:.85}
+.sinput{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:15.5px;font-weight:600;color:var(--ink);padding:10px 0}
+.sinput::placeholder{color:#8ba2b6;font-weight:600}
+.sinput::-webkit-search-cancel-button,.sinput::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.sclear{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#f4fafc;color:#0e7490;font-family:inherit;font-weight:800;font-size:14px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background var(--t-1),transform var(--t-1)}
+.sclear:hover{background:#e6f6fa}
+.sclear:active{transform:scale(.94)}
+.scount{margin:8px 4px 0;color:var(--ink-soft);font-size:13.5px;font-weight:700}
+.sempty{margin-top:10px;background:#fff;border:1px dashed #b9d9e6;border-radius:16px;padding:20px 16px;text-align:center;box-shadow:var(--sh-1)}
+.sempty-t{margin:0;font-weight:800;font-size:16px;color:var(--ink)}
+.sempty-s{margin:6px 0 14px;color:var(--ink-soft);font-size:14px;line-height:1.7}
+.sempty-b{border:0;background:linear-gradient(180deg,#0891b2,#0d6d86);color:#fff;font-family:inherit;font-weight:800;font-size:14.5px;padding:10px 20px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(8,145,178,.28);transition:transform var(--t-1) var(--ease-std),box-shadow var(--t-2)}
+.sempty-b:active{transform:scale(.97)}
+@media(max-width:560px){.searchwrap{padding:12px 0 2px}.searchbox{height:46px}}
 </style>
 </head>
 <body>
@@ -387,6 +406,22 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
     <p class="installhint" id="shareHint" hidden></p>
   </div>
 </header>
+
+<div class="searchwrap">
+  <div class="wrap">
+    <div class="searchbox">
+      <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="quickSearch" class="sinput" type="search" placeholder="ابحث بالاسم أو المواصفات" aria-label="بحث سريع في المنتجات" autocomplete="off" spellcheck="false">
+      <button type="button" class="sclear" id="quickClear" aria-label="امسح البحث" hidden>✕</button>
+    </div>
+    <p class="scount" id="quickCount" role="status" aria-live="polite" hidden></p>
+    <div class="sempty" id="quickEmpty" hidden>
+      <p class="sempty-t">مفيش نتائج مطابقة</p>
+      <p class="sempty-s">جرّب كلمة تانية زي «HP» أو «8GB»، أو امسح البحث وتشوف كل حاجة.</p>
+      <button type="button" class="sempty-b" id="quickReset">امسح البحث</button>
+    </div>
+  </div>
+</div>
 
 <nav class="tabbar-wrap" aria-label="أقسام الموقع">
   <div class="wrap">
@@ -1524,6 +1559,72 @@ if('serviceWorker' in navigator){
       badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
     }).observe(badge,{childList:true,characterData:true,subtree:true});
   }
+})();
+</script>
+
+<script>
+/* quick search: filters cards by model and spec lines, Arabic and English */
+(function(){
+  var box=document.getElementById('quickSearch');
+  if(!box) return;
+  var clearBtn=document.getElementById('quickClear'),
+      countEl=document.getElementById('quickCount'),
+      emptyEl=document.getElementById('quickEmpty'),
+      resetBtn=document.getElementById('quickReset'),
+      bar=document.querySelector('.tabbar');
+  var panels=[].slice.call(document.querySelectorAll('main[id],section[id]'));
+  var cards=[].slice.call(document.querySelectorAll('article.item')).map(function(el){
+    var m=el.querySelector('.model'), s=el.querySelector('.specs'), g=el.querySelector('.gifts');
+    return {el:el, t:norm((m?m.textContent:'')+' '+(s?s.textContent:'')+' '+(g?g.textContent:''))};
+  });
+  var live=false, timer=null;
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function norm(s){
+    s=String(s||'').toLowerCase();
+    s=s.replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,'');
+    s=s.replace(/[\u0623\u0625\u0622\u0671]/g,'ا').replace(/[\u0649\u0626]/g,'ي').replace(/\u0624/g,'و').replace(/\u0629/g,'ه').replace(/\u0640/g,'');
+    return s.replace(/\s+/g,' ').trim();
+  }
+  function countText(n){
+    if(n===1) return 'نتيجة واحدة';
+    if(n===2) return 'نتيجتين';
+    if(n<=10) return ar(n)+' نتائج';
+    return ar(n)+' نتيجة';
+  }
+  function currentTab(){ var on=document.querySelector('.tab.is-on'); return on?on.getAttribute('data-panel'):'list'; }
+  function clearSearch(keepValue){
+    live=false;
+    cards.forEach(function(c){ c.el.hidden=false; });
+    var name=currentTab();
+    panels.forEach(function(p){ p.hidden = (p.id!==name); });
+    countEl.hidden=true; countEl.textContent=''; emptyEl.hidden=true; clearBtn.hidden=true;
+    if(!keepValue) box.value='';
+  }
+  function apply(q){
+    var toks=norm(q).split(' ').filter(Boolean);
+    if(!toks.length){ clearSearch(true); return; }
+    live=true;
+    var total=0, per={};
+    cards.forEach(function(c){
+      var ok=true;
+      for(var i=0;i<toks.length;i++){ if(c.t.indexOf(toks[i])<0){ ok=false; break; } }
+      c.el.hidden=!ok;
+      if(ok){ total++; var p=c.el.parentNode; while(p&&p!==document.body){ if(p.id&&(p.tagName==='MAIN'||p.tagName==='SECTION')){ per[p.id]=(per[p.id]||0)+1; break; } p=p.parentNode; } }
+    });
+    panels.forEach(function(p){ p.hidden = !per[p.id]; });
+    clearBtn.hidden=false;
+    if(total){ countEl.hidden=false; countEl.textContent=countText(total); emptyEl.hidden=true; }
+    else { countEl.hidden=true; countEl.textContent=''; emptyEl.hidden=false; }
+  }
+  box.addEventListener('input', function(){
+    clearBtn.hidden=!box.value;
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(function(){ apply(box.value); }, 60);
+  });
+  box.addEventListener('keydown', function(e){ if(e.key==='Escape'){ box.value=''; clearSearch(); } });
+  clearBtn.addEventListener('click', function(){ clearSearch(); box.focus(); });
+  if(resetBtn) resetBtn.addEventListener('click', function(){ clearSearch(); box.focus(); });
+  if(bar) bar.addEventListener('click', function(){ if(live){ clearSearch(); } }, true);
 })();
 </script>
 </body>
