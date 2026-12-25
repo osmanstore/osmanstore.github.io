@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Noto+Kufi+Arabic:wght@900&family=Montserrat:wght@800;900&family=Poppins:ital,wght@1,800&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --ink:#0d1b2a; --ink-soft:#41566e; --muted:#6b7f95;
@@ -157,6 +158,11 @@ main{padding:26px 0 10px}
   margin:10px 0 0; background:#f1f7fb; border:1px solid var(--line);
   color:#2b4358; font-size:13.5px; border-radius:10px; padding:7px 10px;
 }
+.swline{
+  margin:7px 0 0; display:flex; align-items:center; gap:6px;
+  font-size:14px; font-weight:700; color:#0e7490; letter-spacing:.1px;
+}
+.swline svg{width:16px; height:16px; flex:none; color:var(--cyan)}
 .buy{
   display:flex; align-items:center; justify-content:space-between; gap:10px;
   margin-top:18px; padding-top:14px; border-top:1px solid var(--line); flex-wrap:wrap;
@@ -521,11 +527,11 @@ h2.h2-fire .word .h2-grad{display:inline-block}
     <div class="tabbar" role="tablist" aria-label="اختر القسم">
       <button type="button" class="tab" id="tab-accessories" role="tab" aria-selected="false" aria-controls="accessories" data-panel="accessories" tabindex="-1">إكسسوار المحمول<span class="n" data-count="accessories"></span></button>
       <button type="button" class="tab" id="tab-offers" role="tab" aria-selected="false" aria-controls="offers" data-panel="offers" tabindex="-1"><span class="tlabel">عروض الجمعة</span><span class="fires" aria-hidden="true">🔥🔥</span><span class="n" data-count="offers"></span></button>
-      <button type="button" class="tab is-on" id="tab-laptops" role="tab" aria-selected="true" aria-controls="list" data-panel="list">اللابات المستعملة<span class="n" data-count="list"></span></button>
+      <button type="button" class="tab is-on" id="tab-laptops" role="tab" aria-selected="true" aria-controls="list" data-panel="list">لابتوبات مستعملة<span class="n" data-count="list"></span></button>
       <button type="button" class="tab" id="tab-chargers" role="tab" aria-selected="false" aria-controls="chargers" data-panel="chargers" tabindex="-1">شواحن اللابتوب<span class="n" data-count="chargers"></span></button>
       <button type="button" class="tab" id="tab-hdd" role="tab" aria-selected="false" aria-controls="hdd" data-panel="hdd" tabindex="-1">الهارديسك<span class="n" data-count="hdd"></span></button>
       <button type="button" class="tab" id="tab-ram" role="tab" aria-selected="false" aria-controls="ram" data-panel="ram" tabindex="-1">الرامات<span class="n" data-count="ram"></span></button>
-      <button type="button" class="tab" id="tab-flash" role="tab" aria-selected="false" aria-controls="flash" data-panel="flash" tabindex="-1">الفلاشات<span class="n" data-count="flash"></span></button>
+      <button type="button" class="tab" id="tab-flash" role="tab" aria-selected="false" aria-controls="flash" data-panel="flash" tabindex="-1">الفلاشات والميمورى<span class="n" data-count="flash"></span></button>
       <button type="button" class="tab" id="tab-cctv" role="tab" aria-selected="false" aria-controls="cctv" data-panel="cctv" tabindex="-1">كاميرات مراقبة<span class="n" data-count="cctv"></span></button>
       <button type="button" class="tab" id="tab-network" role="tab" aria-selected="false" aria-controls="network" data-panel="network" tabindex="-1">الشبكات<span class="n" data-count="network"></span></button>
       <button type="button" class="tab" id="tab-laptopacc" role="tab" aria-selected="false" aria-controls="laptopacc" data-panel="laptopacc" tabindex="-1">إكسسوار لابتوب<span class="n" data-count="laptopacc"></span></button>
@@ -535,7 +541,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
 
 <main class="wrap" id="list" role="tabpanel" aria-labelledby="tab-laptops">
   <div class="sec-head">
-    <h2>اللابات المستعملة</h2>
+    <h2>لابتوبات مستعملة</h2>
     <p>اضغط على صورة أي جهاز تكبّرها، أو اضغط «اسأل على واتساب» والسؤال بيوصلني ومعاه اسم الجهاز وسعره.</p>
   </div>
   <div class="sortbar" role="group" aria-label="ترتيب بالسعر" data-target="cards">
@@ -558,8 +564,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>DVD-RW · Fingerprint · Backlit keyboard</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٨٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
+            <span class="pricebox"><span class="price">٨٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال شهر</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20ProBook%20650%20G2%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -585,8 +592,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Battery new</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">١٥٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
+            <span class="pricebox"><span class="price">١٥٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال شهر</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Inspiron%205567%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A1%D9%A5%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -612,8 +620,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 15.6&quot; Full HD</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag + Windows 10 license</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">١٣٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
+            <span class="pricebox"><span class="price">١٣٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال شهر</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%2015-bs0xx%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A1%D9%A3%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -638,8 +647,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 14&quot; Full HD</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٨٦٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
+            <span class="pricebox"><span class="price">٨٦٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال شهر</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%205490%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8%D9%A6%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -663,8 +673,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Intel graphics</li>
           <li>Screen 11.6&quot; touch · 360° hinge</li>
           </ul>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٨٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
+            <span class="pricebox"><span class="price">٨٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال شهر</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Revolve%20810%20G3%20Tablet%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -690,8 +701,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Backlit keyboard</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٨٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
+            <span class="pricebox"><span class="price">٨٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال شهر</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6540%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -717,8 +729,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 15.6&quot; Full HD</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٧٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان شهر</span></span>
+            <span class="pricebox"><span class="price">٧٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال شهر</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Lenovo%20G5080%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A7%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -744,8 +757,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Battery new</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٦٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٦٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Inspiron%205521%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -771,8 +785,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Backlit keyboard</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٦٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٦٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20EliteBook%20850%20G1%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -798,8 +813,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Fingerprint</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٦٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٦٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20EliteBook%20840%20G2%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -824,8 +840,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 14&quot;</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٦٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٦٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20Quad-Core%20i7%202.7GHz%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -850,8 +867,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 14&quot;</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٥٤٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٥٤٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%203450%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A5%D9%A4%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -876,8 +894,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 14&quot;</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٥٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٥٠٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E5440%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A5%D9%A0%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -902,8 +921,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 14&quot;</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٤٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٤٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20i5%20%2F%20Nvidia%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A4%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -928,8 +948,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 15.6&quot;</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٤٤٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٤٤٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Fujitsu%20LifeBook%20AH530%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A4%D9%A4%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -955,8 +976,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Battery new</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٤٢٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٤٢٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Pavilion%20dv6%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A4%D9%A2%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -981,8 +1003,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 14&quot;</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٣٧٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٣٧٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20EliteBook%208440p%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A7%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -1009,8 +1032,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Battery new</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٣٦٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٣٦٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6410%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A6%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -1035,8 +1059,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Screen 14&quot;</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse + Slim bag</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٣٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٣٥٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Dell%20Latitude%20E6430%20%E2%80%94%20i5%20%2F%20500GB%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -1062,8 +1087,9 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <li>Battery new</li>
           </ul>
         <p class="gifts">🎁 Wireless mouse</p>
+        <p class="swline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ضمان ٣ اشهر عالسوفتوير</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٢٨٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان أسبوعين</span></span>
+            <span class="pricebox"><span class="price">٢٨٠٠<span class="cur">جنيه</span></span><span class="warranty">ضمان استبدال أسبوعين</span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20HP%20Pavilion%20dv9000%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A2%D9%A8%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -1090,6 +1116,17 @@ h2.h2-fire .word .h2-grad{display:inline-block}
     </h2>
   </div>
   <div class="list" id="offers-cards">
+      <article class="item offer">
+        <div class="info">
+          <p class="offer-gift">اشتري أي لابتوب مستعمل وضمان على السوفتوير لمدة ٣ أشهر مجاناً&nbsp;<span class="fire" aria-hidden="true">🔥</span></p>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
       <article class="item offer">
         <div class="info">
           <p class="offer-cond">اشتري لابتوب أقل من ٧٠٠٠ج</p>
@@ -1314,7 +1351,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </a>
         <div class="info">
           <h2 class="model">هارديسك لابتوب مستعمل — ٣٢٠ جيجا</h2>
-          <p class="warranty-row"><span class="warranty">ضمان شهر</span></p>
+          <p class="warranty-row"><span class="warranty">ضمان استبدال شهر</span></p>
           <ul class="specs">
           <li><span dir="ltr">2.5&quot; SATA · WD Blue · 320GB</span></li>
           <li>هارد داخلي للابتوب</li>
@@ -1337,7 +1374,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </a>
         <div class="info">
           <h2 class="model">هارديسك لابتوب مستعمل — ٥٠٠ جيجا</h2>
-          <p class="warranty-row"><span class="warranty">ضمان شهر</span></p>
+          <p class="warranty-row"><span class="warranty">ضمان استبدال شهر</span></p>
           <ul class="specs">
           <li><span dir="ltr">2.5&quot; SATA · WD Black · 500GB</span></li>
           <li>هارد داخلي للابتوب</li>
@@ -1360,7 +1397,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </a>
         <div class="info">
           <h2 class="model">هارديسك لابتوب مستعمل — ١ تيرا</h2>
-          <p class="warranty-row"><span class="warranty">ضمان شهر</span></p>
+          <p class="warranty-row"><span class="warranty">ضمان استبدال شهر</span></p>
           <ul class="specs">
           <li><span dir="ltr">2.5&quot; SATA · WD Blue · 1TB</span></li>
           <li>هارد داخلي للابتوب</li>
@@ -1383,7 +1420,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </a>
         <div class="info">
           <h2 class="model">هارديسك SSD هيكفيجن — ١٢٨ جيجا</h2>
-          <p class="warranty-row"><span class="warranty">ضمان سنة</span></p>
+          <p class="warranty-row"><span class="warranty">ضمان استبدال سنة</span></p>
           <ul class="specs">
           <li><span dir="ltr">2.5&quot; SATA 6Gb/s · Hikvision E100 · 128GB</span></li>
           <li>هارد داخلي للابتوب والكمبيوتر</li>
@@ -1405,7 +1442,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </a>
         <div class="info">
           <h2 class="model">هارديسك SSD هيكفيجن — ٢٥٦ جيجا</h2>
-          <p class="warranty-row"><span class="warranty">ضمان سنة</span></p>
+          <p class="warranty-row"><span class="warranty">ضمان استبدال سنة</span></p>
           <ul class="specs">
           <li><span dir="ltr">2.5&quot; SATA 6Gb/s · Hikvision E100 · 256GB</span></li>
           <li>هارد داخلي للابتوب والكمبيوتر</li>
@@ -1427,7 +1464,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </a>
         <div class="info">
           <h2 class="model">هارديسك SSD هيكفيجن — ٥١٢ جيجا</h2>
-          <p class="warranty-row"><span class="warranty">ضمان سنة</span></p>
+          <p class="warranty-row"><span class="warranty">ضمان استبدال سنة</span></p>
           <ul class="specs">
           <li><span dir="ltr">2.5&quot; SATA 6Gb/s · Hikvision E100 · 512GB</span></li>
           <li>هارد داخلي للابتوب والكمبيوتر</li>
@@ -1449,7 +1486,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </a>
         <div class="info">
           <h2 class="model">هارد خارجي مستعمل — ٣٢٠ جيجا</h2>
-          <p class="warranty-row"><span class="warranty">ضمان شهر</span></p>
+          <p class="warranty-row"><span class="warranty">ضمان استبدال شهر</span></p>
           <ul class="specs">
           <li><span dir="ltr">USB 3.0</span></li>
           <li><span dir="ltr">up to 120 MB/s</span></li>
@@ -1473,7 +1510,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </a>
         <div class="info">
           <h2 class="model">هارد خارجي مستعمل — ٥٠٠ جيجا</h2>
-          <p class="warranty-row"><span class="warranty">ضمان شهر</span></p>
+          <p class="warranty-row"><span class="warranty">ضمان استبدال شهر</span></p>
           <ul class="specs">
           <li><span dir="ltr">USB 3.0</span></li>
           <li><span dir="ltr">up to 120 MB/s</span></li>
@@ -1497,7 +1534,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </a>
         <div class="info">
           <h2 class="model">هارد خارجي مستعمل — ١ تيرا</h2>
-          <p class="warranty-row"><span class="warranty">ضمان شهر</span></p>
+          <p class="warranty-row"><span class="warranty">ضمان استبدال شهر</span></p>
           <ul class="specs">
           <li><span dir="ltr">USB 3.0</span></li>
           <li><span dir="ltr">up to 120 MB/s</span></li>
@@ -1687,10 +1724,205 @@ h2.h2-fire .word .h2-grad{display:inline-block}
 </section>
 <section class="wrap chargers" id="flash" role="tabpanel" aria-labelledby="tab-flash" hidden>
   <div class="sec-head">
-    <h2>الفلاشات</h2>
+    <h2>الفلاشات والميمورى</h2>
   </div>
-  <div class="empty">
-    <p class="empty-title">لسه مفيش فلاشات معروضة هنا — أول ما تتوفر هتلاقيها في القسم ده.</p>
+  <div class="list" id="flash-cards">
+      <article class="item" data-price="550">
+        <a class="shot" href="images/hiksemi-classic-64gb-550.jpg" target="_blank" rel="noopener">
+          <img src="images/hiksemi-classic-64gb-550.jpg" alt="فلاشة Hiksemi Classic ٦٤ جيجا USB 2.0 — ٥٥٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">فلاشة <span dir="ltr">Hiksemi Classic</span> ٦٤ جيجا</h2>
+          <ul class="specs">
+          <li><span dir="ltr">USB 2.0</span></li>
+          </ul>
+          <div class="buy">
+            <span class="pricebox"><span class="price">٥٥٠<span class="cur">جنيه</span></span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%84%D8%A7%D8%B4%D8%A9%20Hiksemi%20Classic%20%D9%A6%D9%A4%20%D8%AC%D9%8A%D8%AC%D8%A7%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A5%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-price="450">
+        <a class="shot" href="images/sandisk-ultra-flair-32gb-450.jpg" target="_blank" rel="noopener">
+          <img src="images/sandisk-ultra-flair-32gb-450.jpg" alt="فلاشة SanDisk Ultra Flair ٣٢ جيجا USB 3.0 — ٤٥٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">فلاشة <span dir="ltr">SanDisk Ultra Flair</span> ٣٢ جيجا</h2>
+          <ul class="specs">
+          <li><span dir="ltr">USB 3.0</span></li>
+          <li><span dir="ltr">Read speed up to 150 MB/s</span></li>
+          </ul>
+          <div class="buy">
+            <span class="pricebox"><span class="price">٤٥٠<span class="cur">جنيه</span></span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%84%D8%A7%D8%B4%D8%A9%20SanDisk%20Ultra%20Flair%20%D9%A3%D9%A2%20%D8%AC%D9%8A%D8%AC%D8%A7%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A4%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-price="800">
+        <a class="shot" href="images/sandisk-ultra-flair-64gb-800.jpg" target="_blank" rel="noopener">
+          <img src="images/sandisk-ultra-flair-64gb-800.jpg" alt="فلاشة SanDisk Ultra Flair ٦٤ جيجا USB 3.0 — ٨٠٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">فلاشة <span dir="ltr">SanDisk Ultra Flair</span> ٦٤ جيجا</h2>
+          <ul class="specs">
+          <li><span dir="ltr">USB 3.0</span></li>
+          <li><span dir="ltr">Read speed up to 150 MB/s</span></li>
+          </ul>
+          <div class="buy">
+            <span class="pricebox"><span class="price">٨٠٠<span class="cur">جنيه</span></span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%84%D8%A7%D8%B4%D8%A9%20SanDisk%20Ultra%20Flair%20%D9%A6%D9%A4%20%D8%AC%D9%8A%D8%AC%D8%A7%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-price="1200">
+        <a class="shot" href="images/sandisk-ultra-flair-128gb-1200.jpg" target="_blank" rel="noopener">
+          <img src="images/sandisk-ultra-flair-128gb-1200.jpg" alt="فلاشة SanDisk Ultra Flair ١٢٨ جيجا USB 3.0 — ١٢٠٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">فلاشة <span dir="ltr">SanDisk Ultra Flair</span> ١٢٨ جيجا</h2>
+          <ul class="specs">
+          <li><span dir="ltr">USB 3.0</span></li>
+          <li><span dir="ltr">Read speed up to 150 MB/s</span></li>
+          </ul>
+          <div class="buy">
+            <span class="pricebox"><span class="price">١٢٠٠<span class="cur">جنيه</span></span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%84%D8%A7%D8%B4%D8%A9%20SanDisk%20Ultra%20Flair%20%D9%A1%D9%A2%D9%A8%20%D8%AC%D9%8A%D8%AC%D8%A7%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A1%D9%A2%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-price="500">
+        <a class="shot" href="images/sandisk-ultra-fit-32gb-500.jpg" target="_blank" rel="noopener">
+          <img src="images/sandisk-ultra-fit-32gb-500.jpg" alt="فلاشة SanDisk Ultra Fit ٣٢ جيجا USB 3.1 — ٥٠٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">فلاشة <span dir="ltr">SanDisk Ultra Fit</span> ٣٢ جيجا</h2>
+          <ul class="specs">
+          <li><span dir="ltr">USB 3.1</span></li>
+          <li><span dir="ltr">Read speed up to 130 MB/s</span></li>
+          </ul>
+          <div class="buy">
+            <span class="pricebox"><span class="price">٥٠٠<span class="cur">جنيه</span></span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%84%D8%A7%D8%B4%D8%A9%20SanDisk%20Ultra%20Fit%20%D9%A3%D9%A2%20%D8%AC%D9%8A%D8%AC%D8%A7%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-price="700">
+        <a class="shot" href="images/sandisk-ultra-curve-64gb-700.jpg" target="_blank" rel="noopener">
+          <img src="images/sandisk-ultra-curve-64gb-700.jpg" alt="فلاشة SanDisk Ultra Curve ٦٤ جيجا USB 3.2 Gen 1 — ٧٠٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">فلاشة <span dir="ltr">SanDisk Ultra Curve</span> ٦٤ جيجا</h2>
+          <ul class="specs">
+          <li><span dir="ltr">USB 3.2 Gen 1</span></li>
+          <li><span dir="ltr">Read speed up to 100 MB/s</span></li>
+          </ul>
+          <div class="buy">
+            <span class="pricebox"><span class="price">٧٠٠<span class="cur">جنيه</span></span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%84%D8%A7%D8%B4%D8%A9%20SanDisk%20Ultra%20Curve%20%D9%A6%D9%A4%20%D8%AC%D9%8A%D8%AC%D8%A7%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A7%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-price="500">
+        <a class="shot" href="images/sandisk-ultra-dual-drive-m3-500.jpg" target="_blank" rel="noopener">
+          <img src="images/sandisk-ultra-dual-drive-m3-500.jpg" alt="فلاشة SanDisk Ultra Dual Drive m3.0 ٣٢ جيجا — ٥٠٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">فلاشة <span dir="ltr">SanDisk Ultra Dual Drive m3.0</span> ٣٢ جيجا</h2>
+          <ul class="specs">
+          <li><span dir="ltr">micro USB + USB 3.0</span></li>
+          <li><span dir="ltr">Read speed up to 150 MB/s</span></li>
+          </ul>
+          <div class="buy">
+            <span class="pricebox"><span class="price">٥٠٠<span class="cur">جنيه</span></span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%84%D8%A7%D8%B4%D8%A9%20SanDisk%20Ultra%20Dual%20Drive%20m3.0%20%D9%A3%D9%A2%20%D8%AC%D9%8A%D8%AC%D8%A7%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-price="550">
+        <a class="shot" href="images/hiksemi-neo-32gb-550.jpg" target="_blank" rel="noopener">
+          <img src="images/hiksemi-neo-32gb-550.jpg" alt="كارت ميموري Hiksemi NEO ٣٢ جيجا microSD مع أبتر — ٥٥٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">كارت ميموري <span dir="ltr">Hiksemi NEO</span> ٣٢ جيجا + أبتر</h2>
+          <ul class="specs">
+          <li><span dir="ltr">microSD + Adapter</span></li>
+          </ul>
+          <div class="buy">
+            <span class="pricebox"><span class="price">٥٥٠<span class="cur">جنيه</span></span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%83%D8%A7%D8%B1%D8%AA%20%D9%85%D9%8A%D9%85%D9%88%D8%B1%D9%8A%20Hiksemi%20NEO%20%D9%A3%D9%A2%20%D8%AC%D9%8A%D8%AC%D8%A7%20microSD%20%D9%85%D8%B9%20%D8%A3%D8%A8%D8%AA%D8%B1%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A5%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-price="750">
+        <a class="shot" href="images/hiksemi-neo-64gb-750.jpg" target="_blank" rel="noopener">
+          <img src="images/hiksemi-neo-64gb-750.jpg" alt="كارت ميموري Hiksemi NEO ٦٤ جيجا microSD — ٧٥٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">كارت ميموري <span dir="ltr">Hiksemi NEO</span> ٦٤ جيجا</h2>
+          <ul class="specs">
+          <li><span dir="ltr">microSD</span></li>
+          <li><span dir="ltr">V30</span></li>
+          </ul>
+          <div class="buy">
+            <span class="pricebox"><span class="price">٧٥٠<span class="cur">جنيه</span></span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%83%D8%A7%D8%B1%D8%AA%20%D9%85%D9%8A%D9%85%D9%88%D8%B1%D9%8A%20Hiksemi%20NEO%20%D9%A6%D9%A4%20%D8%AC%D9%8A%D8%AC%D8%A7%20microSD%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
   </div>
 </section>
 <section class="wrap chargers" id="cctv" role="tabpanel" aria-labelledby="tab-cctv" hidden>
@@ -2131,7 +2363,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           <p class="watch-colors">متوفر اللون الأسود والأزرق</p>
           <p class="watch-desc" dir="ltr">270 mAh itel O15 (2.01&quot;) LCD Display Smart Watch, 500 Nits Brightness, 7 Days Battery Life, Heart Rate &amp; Blood Oxygen Monitoring, 12 months warranty, IP68 Waterproof with Multisport Modes</p>
           <div class="buy">
-            <span class="pricebox"><span class="price">٨٥٠<span class="cur">جنيه</span></span><span class="warranty">ضمان ١٢ شهر</span></span>
+            <span class="pricebox"><span class="price">٨٥٠<span class="cur">جنيه</span></span></span>
             <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B3%D8%A7%D8%B9%D8%A9%20itel%20O15%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
           </div>
           <div class="cardfoot">
@@ -2288,8 +2520,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
     window.scrollTo(0, Math.max(0, Math.round(y)));
     document.documentElement.style.scrollBehavior = prev;
   }
-  landOnHash();
-  window.addEventListener('load', landOnHash);
+
 })();
 </script>
 <script>
@@ -2502,6 +2733,8 @@ if('serviceWorker' in navigator){
       badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
     }).observe(badge,{childList:true,characterData:true,subtree:true});
   }
+  landOnHash();
+  window.addEventListener('load', landOnHash);
 })();
 </script>
 
