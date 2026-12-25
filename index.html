@@ -116,6 +116,13 @@ main{padding:26px 0 10px}
 .chargers .item .wa{text-align:center;padding:10px 12px}
 @media(min-width:700px) and (max-width:899px){.chargers .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(min-width:900px){.chargers .list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+/* accessories: itel O15 watch card — clean blue hero with the rest of the shots around it */
+#accessories .item.watch .shot img{display:block;width:100%;height:auto}
+#accessories .watch-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#accessories .watch-thumbs a{display:block;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#f6fafd}
+#accessories .watch-thumbs img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+#accessories .watch-colors{display:inline-block;margin:2px 0 10px;padding:6px 12px;border-radius:999px;background:#e8f7fb;border:1px solid #bfe7f0;color:var(--teal-dark);font-weight:800;font-size:14px;line-height:1.3}
+#accessories .watch-desc{margin:0 0 12px;font-size:13.5px;line-height:1.7;color:#33566a;text-align:left}
 
 .empty{background:var(--panel);border:1px dashed #b9d9e6;border-radius:18px;padding:26px 18px;text-align:center;box-shadow:0 2px 10px rgba(13,27,42,.05)}
 .empty-icon{font-size:26px;line-height:1}
@@ -512,6 +519,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
 <nav class="tabbar-wrap" aria-label="أقسام الموقع">
   <div class="wrap">
     <div class="tabbar" role="tablist" aria-label="اختر القسم">
+      <button type="button" class="tab" id="tab-accessories" role="tab" aria-selected="false" aria-controls="accessories" data-panel="accessories" tabindex="-1">إكسسوار المحمول<span class="n" data-count="accessories"></span></button>
       <button type="button" class="tab" id="tab-offers" role="tab" aria-selected="false" aria-controls="offers" data-panel="offers" tabindex="-1"><span class="tlabel">عروض الجمعة</span><span class="fires" aria-hidden="true">🔥🔥</span><span class="n" data-count="offers"></span></button>
       <button type="button" class="tab is-on" id="tab-laptops" role="tab" aria-selected="true" aria-controls="list" data-panel="list">اللابات المستعملة<span class="n" data-count="list"></span></button>
       <button type="button" class="tab" id="tab-chargers" role="tab" aria-selected="false" aria-controls="chargers" data-panel="chargers" tabindex="-1">شواحن اللابتوب<span class="n" data-count="chargers"></span></button>
@@ -521,7 +529,6 @@ h2.h2-fire .word .h2-grad{display:inline-block}
       <button type="button" class="tab" id="tab-cctv" role="tab" aria-selected="false" aria-controls="cctv" data-panel="cctv" tabindex="-1">كاميرات مراقبة<span class="n" data-count="cctv"></span></button>
       <button type="button" class="tab" id="tab-network" role="tab" aria-selected="false" aria-controls="network" data-panel="network" tabindex="-1">الشبكات<span class="n" data-count="network"></span></button>
       <button type="button" class="tab" id="tab-laptopacc" role="tab" aria-selected="false" aria-controls="laptopacc" data-panel="laptopacc" tabindex="-1">إكسسوار لابتوب<span class="n" data-count="laptopacc"></span></button>
-      <button type="button" class="tab" id="tab-accessories" role="tab" aria-selected="false" aria-controls="accessories" data-panel="accessories" tabindex="-1">إكسسوار المحمول<span class="n" data-count="accessories"></span></button>
     </div>
   </div>
 </nav>
@@ -2104,6 +2111,37 @@ h2.h2-fire .word .h2-grad{display:inline-block}
     <h2>إكسسوار المحمول</h2>
   </div>
   <div class="list" id="accessory-cards">
+      <article class="item watch" data-price="850">
+        <a class="shot" href="images/itel-o15-blue.jpg" target="_blank" rel="noopener">
+          <img src="images/itel-o15-blue.jpg" alt="ساعة itel O15 الذكية — أزرق — ٨٥٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="watch-thumbs">
+          <a href="images/itel-o15-black.jpg" target="_blank" rel="noopener" aria-label="itel O15 — اللون الأسود">
+            <img src="images/itel-o15-black.jpg" alt="ساعة itel O15 — اللون الأسود" width="892" height="1288" loading="lazy">
+          </a>
+          <a href="images/itel-o15-brightness.jpg" target="_blank" rel="noopener" aria-label="شاشة itel O15 بإضاءة عالية">
+            <img src="images/itel-o15-brightness.jpg" alt="شاشة itel O15 بإضاءة عالية" width="600" height="600" loading="lazy">
+          </a>
+          <a href="images/itel-o15-ip68.jpg" target="_blank" rel="noopener" aria-label="itel O15 — مقاومة الماء IP68">
+            <img src="images/itel-o15-ip68.jpg" alt="itel O15 مقاوم للماء IP68" width="600" height="600" loading="lazy">
+          </a>
+        </div>
+        <div class="info">
+          <h2 class="model">ساعة itel O15 الذكية</h2>
+          <p class="watch-colors">متوفر اللون الأسود والأزرق</p>
+          <p class="watch-desc" dir="ltr">270 mAh itel O15 (2.01&quot;) LCD Display Smart Watch, 500 Nits Brightness, 7 Days Battery Life, Heart Rate &amp; Blood Oxygen Monitoring, 12 months warranty, IP68 Waterproof with Multisport Modes</p>
+          <div class="buy">
+            <span class="pricebox"><span class="price">٨٥٠<span class="cur">جنيه</span></span><span class="warranty">ضمان ١٢ شهر</span></span>
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B3%D8%A7%D8%B9%D8%A9%20itel%20O15%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
       <article class="item" data-price="200">
         <a class="shot" href="images/mobile-cable-4head-200.jpg" target="_blank" rel="noopener">
           <img src="images/mobile-cable-4head-200.jpg" alt="كابل ٤ أطراف — شحن ونقل بيانات — ٢٠٠ جنيه" width="892" height="1288" loading="lazy">
@@ -2240,10 +2278,18 @@ h2.h2-fire .word .h2-grad{display:inline-block}
   });
   window.addEventListener('hashchange', function(){ fromHash(true); });
   fromHash(false);
-  if(location.hash && bar){
-    var barTop = bar.getBoundingClientRect().top + window.pageYOffset;
-    window.scrollTo(0, barTop);
+  function landOnHash(){
+    if(!location.hash || !bar) return;
+    var sec = document.getElementById(location.hash.slice(1));
+    var y = sec ? (sec.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 6)
+                : (bar.getBoundingClientRect().top + window.pageYOffset);
+    var prev = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, Math.max(0, Math.round(y)));
+    document.documentElement.style.scrollBehavior = prev;
   }
+  landOnHash();
+  window.addEventListener('load', landOnHash);
 })();
 </script>
 <script>
