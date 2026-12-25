@@ -1,5 +1,5 @@
 /* Osman Store - offline shell */
-var CACHE='osman-store-v36';
+var CACHE='osman-store-v37';
 var CORE=['./','./index.html','./manifest.json','./images/hero-bg.jpg','./images/icon-192.png','./images/icon-512.png','./images/icon-maskable-192.png','./images/icon-maskable-512.png','./images/apple-touch-icon.png'];
 
 self.addEventListener('install', function(e){
