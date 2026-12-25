@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Osman Store | لابات مستعملة بضمان استبدال او ارجاع</title>
+<meta name="description" content="لابتوبات مستعملة مجهزة وجاهزة للعمل — صورة كل جهاز ومواصفاته الكاملة وسعره بالجنيه، وتواصل مباشر على واتساب.">
 <meta property="og:title" content="Osman Store for laptops, spare parts and accessories">
+<meta property="og:description" content="لابات مستعملة بضمان استبدال او ارجاع — مواصفات كاملة وأسعار معلنة، والتسليم يد بيد في القاهرة والجيزة">
 <meta property="og:url" content="https://osmanstore.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://osmanstore.github.io/images/hero-bg.jpg">
@@ -2102,7 +2104,7 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
   function copy(){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ say('تم نسخ رابط الموقع'); }, wa); } else { wa(); } }
   btn.addEventListener('click', function(){
     if(navigator.share){
-      navigator.share({title:title, text:title, url:url}).catch(function(err){
+      navigator.share({url:url}).catch(function(err){
         if(err && err.name==='AbortError') return;
         copy();
       });
