@@ -2100,7 +2100,7 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
   var url=location.origin+location.pathname;
   var title='Osman Store — لابتوب مستعملة بمواصفات كاملة وأسعار معلنة';
   function say(msg){ if(!hint) return; hint.textContent=msg; hint.hidden=false; clearTimeout(t); t=setTimeout(function(){hint.hidden=true;},3000); }
-  function wa(){ window.open('https://wa.me/?text='+encodeURIComponent(title+'\n'+url),'_blank','noopener'); }
+  function wa(){ window.open('https://wa.me/?text='+encodeURIComponent(url),'_blank','noopener'); }
   function copy(){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ say('تم نسخ رابط الموقع'); }, wa); } else { wa(); } }
   btn.addEventListener('click', function(){
     if(navigator.share){
