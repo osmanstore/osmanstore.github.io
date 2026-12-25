@@ -80,7 +80,7 @@ main{padding:26px 0 10px}
 
 /* section tabs: laptops / chargers */
 .tabbar-wrap{position:sticky;top:0;z-index:30;background:rgba(238,244,249,.95);border-bottom:1px solid var(--line);padding:8px 0;-webkit-backdrop-filter:saturate(140%) blur(8px);backdrop-filter:saturate(140%) blur(8px)}
-.tabbar{display:grid;grid-template-columns:1.4fr repeat(9,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 3px 14px rgba(13,27,42,.08)}
+.tabbar{display:grid;grid-template-columns:1.4fr repeat(10,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 3px 14px rgba(13,27,42,.08)}
 .tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 6px;border:0;border-radius:12px;background:transparent;color:var(--teal-dark);font-family:inherit;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
 .tab .n{display:none;font-size:12.5px;font-weight:800;background:#e8f7fb;color:var(--teal-dark);border-radius:999px;padding:1px 9px;min-width:26px;text-align:center}
 .tab:not(.is-on):hover{background:#eef8fb}
@@ -102,7 +102,7 @@ main{padding:26px 0 10px}
 .homebtn-sm{width:100%;max-width:220px;min-height:38px;padding:6px 14px;font-size:13.5px;border-radius:11px;gap:6px;border:2px solid rgba(14,116,144,.30);box-shadow:0 3px 12px rgba(13,27,42,.16)}
 .homebtn-sm svg{width:15px;height:15px}
 @media(max-width:430px){.homebtn-sm{max-width:none;min-height:40px;font-size:14px}.cardfoot{gap:8px}.addbtn{min-width:124px;height:56px;padding:0 14px;font-size:16px}}
-#list,#chargers,#hdd,#ram,#flash,#accessories,#laptopacc,#cctv,#network{scroll-margin-top:88px}
+#list,#chargers,#hdd,#ram,#flash,#accessories,#laptopacc,#cctv,#network,#tools{scroll-margin-top:88px}
 @media(max-width:430px){.sortbar{width:100%}.sortbtn{font-size:12.8px;padding:8px 8px}}
 .chargers{padding:26px 0 10px}
 /* charger cards: compact tiles, three across on desktop */
@@ -535,6 +535,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
       <button type="button" class="tab" id="tab-cctv" role="tab" aria-selected="false" aria-controls="cctv" data-panel="cctv" tabindex="-1">كاميرات مراقبة<span class="n" data-count="cctv"></span></button>
       <button type="button" class="tab" id="tab-network" role="tab" aria-selected="false" aria-controls="network" data-panel="network" tabindex="-1">الشبكات<span class="n" data-count="network"></span></button>
       <button type="button" class="tab" id="tab-laptopacc" role="tab" aria-selected="false" aria-controls="laptopacc" data-panel="laptopacc" tabindex="-1">إكسسوار لابتوب<span class="n" data-count="laptopacc"></span></button>
+      <button type="button" class="tab" id="tab-tools" role="tab" aria-selected="false" aria-controls="tools" data-panel="tools" tabindex="-1">أدوات صيانة<span class="n" data-count="tools"></span></button>
     </div>
   </div>
 </nav>
@@ -2245,80 +2246,6 @@ h2.h2-fire .word .h2-grad{display:inline-block}
           </div>
         </div>
       </article>
-      <article class="item" data-price="60">
-        <a class="shot" href="images/glue-epobond-ab-60.jpg" target="_blank" rel="noopener">
-          <img src="images/glue-epobond-ab-60.jpg" alt="لاصق EPOBOND A B — ٦٠ جنيه" width="892" height="1288" loading="lazy">
-        </a>
-        <div class="info">
-          <h2 class="model">لاصق <span dir="ltr">EPOBOND A B</span></h2>
-          <ul class="specs">
-          <li>مادتين لاصق للبلاستيك والمعادن، قوي</li>
-          </ul>
-          <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D9%84%D8%A7%D8%B5%D9%82%20EPOBOND%20A%20B%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
-          </div>
-          <div class="cardfoot">
-            <button type="button" class="homebtn homebtn-sm" data-home>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-              الرئيسية
-            </button>
-          </div>
-        </div>
-      </article>
-<article class="item" data-price="80">
-        <a class="shot" href="images/cleaner-akai-80.jpg" target="_blank" rel="noopener">
-          <img src="images/cleaner-akai-80.jpg" alt="منظف إلكترونيات AKAI — ٨٠ جنيه" width="892" height="1288" loading="lazy">
-        </a>
-        <div class="info">
-          <h2 class="model">منظف إلكترونيات <span dir="ltr">AKAI</span></h2>
-          <ul class="specs">
-          <li>سبراي منظف للرؤوس والرولات والميكانيزم — بيجف بسرعة وميسيبش أثر</li>
-          </ul>
-          <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D9%85%D9%86%D8%B8%D9%81%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A7%D8%AA%20AKAI%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
-          </div>
-          <div class="cardfoot">
-            <button type="button" class="homebtn homebtn-sm" data-home>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-              الرئيسية
-            </button>
-          </div>
-        </div>
-      </article>
-<article class="item" data-price="400">
-        <a class="shot" href="images/paste-mastergel-pro-400.jpg" target="_blank" rel="noopener">
-          <img src="images/paste-mastergel-pro-400.jpg" alt="معجون بروسيسور Cooler Master MasterGel Pro ٤ جرام — ٤٠٠ جنيه" width="892" height="1288" loading="lazy">
-        </a>
-        <div class="info">
-          <h2 class="model">معجون بروسيسور <span dir="ltr">Cooler Master MasterGel Pro</span> ٤ جرام</h2>
-          <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D9%85%D8%B9%D8%AC%D9%88%D9%86%20%D8%A8%D8%B1%D9%88%D8%B3%D9%8A%D8%B3%D9%88%D8%B1%20Cooler%20Master%20MasterGel%20Pro%20%D9%A4%20%D8%AC%D8%B1%D8%A7%D9%85%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A4%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
-          </div>
-          <div class="cardfoot">
-            <button type="button" class="homebtn homebtn-sm" data-home>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-              الرئيسية
-            </button>
-          </div>
-        </div>
-      </article>
-      <article class="item" data-price="350">
-        <a class="shot" href="images/screwdrivers-total-350.jpg" target="_blank" rel="noopener">
-          <img src="images/screwdrivers-total-350.jpg" alt="طقم مفكات توتال احترافي للابتوب — ٣٥٠ جنيه" width="892" height="1288" loading="lazy">
-        </a>
-        <div class="info">
-          <h2 class="model">طقم مفكات توتال احترافي للابتوب</h2>
-          <div class="buy">
-            <a class="wa" href="https://wa.me/201066632062?text=%D8%B7%D9%82%D9%85%20%D9%85%D9%81%D9%83%D8%A7%D8%AA%20%D8%AA%D9%88%D8%AA%D8%A7%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%20%D9%84%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
-          </div>
-          <div class="cardfoot">
-            <button type="button" class="homebtn homebtn-sm" data-home>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-              الرئيسية
-            </button>
-          </div>
-        </div>
-      </article>
 <article class="item" data-price="125">
         <a class="shot" href="images/mouse-grand-125.jpg" target="_blank" rel="noopener">
           <img src="images/mouse-grand-125.jpg" alt="ماوس جراند 3100 — ١٢٥ جنيه" width="892" height="1288" loading="lazy">
@@ -2511,6 +2438,87 @@ h2.h2-fire .word .h2-grad{display:inline-block}
         </div>
       </article>
     </div>
+</section>
+<section class="wrap chargers" id="tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+  <div class="sec-head">
+    <h2>أدوات صيانة</h2>
+  </div>
+  <div class="list" id="tools-cards">
+      <article class="item" data-price="60">
+        <a class="shot" href="images/glue-epobond-ab-60.jpg" target="_blank" rel="noopener">
+          <img src="images/glue-epobond-ab-60.jpg" alt="لاصق EPOBOND A B — ٦٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">لاصق <span dir="ltr">EPOBOND A B</span></h2>
+          <ul class="specs">
+          <li>مادتين لاصق للبلاستيك والمعادن، قوي</li>
+          </ul>
+          <div class="buy">
+            <a class="wa" href="https://wa.me/201066632062?text=%D9%84%D8%A7%D8%B5%D9%82%20EPOBOND%20A%20B%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A6%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+<article class="item" data-price="80">
+        <a class="shot" href="images/cleaner-akai-80.jpg" target="_blank" rel="noopener">
+          <img src="images/cleaner-akai-80.jpg" alt="منظف إلكترونيات AKAI — ٨٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">منظف إلكترونيات <span dir="ltr">AKAI</span></h2>
+          <ul class="specs">
+          <li>سبراي منظف للرؤوس والرولات والميكانيزم — بيجف بسرعة وميسيبش أثر</li>
+          </ul>
+          <div class="buy">
+            <a class="wa" href="https://wa.me/201066632062?text=%D9%85%D9%86%D8%B8%D9%81%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A7%D8%AA%20AKAI%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A8%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-price="350">
+        <a class="shot" href="images/screwdrivers-total-350.jpg" target="_blank" rel="noopener">
+          <img src="images/screwdrivers-total-350.jpg" alt="طقم مفكات توتال احترافي للابتوب — ٣٥٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">طقم مفكات توتال احترافي للابتوب</h2>
+          <div class="buy">
+            <a class="wa" href="https://wa.me/201066632062?text=%D8%B7%D9%82%D9%85%20%D9%85%D9%81%D9%83%D8%A7%D8%AA%20%D8%AA%D9%88%D8%AA%D8%A7%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%20%D9%84%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A3%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+<article class="item" data-price="400">
+        <a class="shot" href="images/paste-mastergel-pro-400.jpg" target="_blank" rel="noopener">
+          <img src="images/paste-mastergel-pro-400.jpg" alt="معجون بروسيسور Cooler Master MasterGel Pro ٤ جرام — ٤٠٠ جنيه" width="892" height="1288" loading="lazy">
+        </a>
+        <div class="info">
+          <h2 class="model">معجون بروسيسور <span dir="ltr">Cooler Master MasterGel Pro</span> ٤ جرام</h2>
+          <div class="buy">
+            <a class="wa" href="https://wa.me/201066632062?text=%D9%85%D8%B9%D8%AC%D9%88%D9%86%20%D8%A8%D8%B1%D9%88%D8%B3%D9%8A%D8%B3%D9%88%D8%B1%20Cooler%20Master%20MasterGel%20Pro%20%D9%A4%20%D8%AC%D8%B1%D8%A7%D9%85%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%28%D9%A4%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" rel="noopener">اسأل على واتساب</a>
+          </div>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+  </div>
 </section>
 <section class="wrap chargers" id="accessories" role="tabpanel" aria-labelledby="tab-accessories" hidden>
   <div class="sec-head">
@@ -2726,7 +2734,7 @@ h2.h2-fire .word .h2-grad{display:inline-block}
   }
   function fromHash(scroll){
     var h=(location.hash||'').replace('#','');
-    setTab((h==='offers'||h==='chargers'||h==='hdd'||h==='ram'||h==='flash'||h==='accessories'||h==='laptopacc'||h==='cctv'||h==='network')?h:'list', scroll);
+    setTab((h==='offers'||h==='chargers'||h==='hdd'||h==='ram'||h==='flash'||h==='accessories'||h==='laptopacc'||h==='cctv'||h==='network'||h==='tools')?h:'list', scroll);
   }
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
