@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@800;900&family=Poppins:ital,wght@1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Noto+Kufi+Arabic:wght@900&family=Montserrat:wght@800;900&family=Poppins:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0d1b2a; --ink-soft:#41566e; --muted:#6b7f95;
@@ -79,7 +79,7 @@ main{padding:26px 0 10px}
 
 /* section tabs: laptops / chargers */
 .tabbar-wrap{position:sticky;top:0;z-index:30;background:rgba(238,244,249,.95);border-bottom:1px solid var(--line);padding:8px 0;-webkit-backdrop-filter:saturate(140%) blur(8px);backdrop-filter:saturate(140%) blur(8px)}
-.tabbar{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 3px 14px rgba(13,27,42,.08)}
+.tabbar{display:grid;grid-template-columns:1.4fr repeat(9,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 3px 14px rgba(13,27,42,.08)}
 .tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 6px;border:0;border-radius:12px;background:transparent;color:var(--teal-dark);font-family:inherit;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
 .tab .n{display:none;font-size:12.5px;font-weight:800;background:#e8f7fb;color:var(--teal-dark);border-radius:999px;padding:1px 9px;min-width:26px;text-align:center}
 .tab:not(.is-on):hover{background:#eef8fb}
@@ -345,6 +345,69 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
 .qbtn{transition:background var(--t-1),transform var(--t-1)}
 .qbtn:active{transform:scale(.94)}
 
+#tab-offers{flex-direction:column;gap:2px;line-height:1.18}
+#tab-offers .fires{font-size:13px;line-height:1}
+/* friday offers */
+.offers .list{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.offers .list{grid-template-columns:1fr 1fr}
+  .offers .item:last-child:nth-child(odd){grid-column:1/-1}
+  .offers .item:last-child:nth-child(odd) .info{flex-direction:row;align-items:center;gap:20px}
+  .offers .item:last-child:nth-child(odd) .cardfoot{margin:0;padding:0;flex:none}
+  .offers .item:last-child:nth-child(odd) .homebtn-sm{min-width:210px}
+}
+.offers .item{display:flex;flex-direction:column;background:linear-gradient(165deg,#083b4a 0%,#0b6478 55%,#0e7490 100%);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:22px 18px;color:#fff;box-shadow:0 10px 26px rgba(6,44,58,.22)}
+.offers .item .info{flex:1 1 auto;justify-content:space-between;gap:0}
+.offers .offer-cond{margin:0 0 10px;font-weight:800;font-size:clamp(14px,3.6vw,16px);color:#a5f3fc;letter-spacing:.2px}
+.offers .offer-gift{margin:0;font-family:'Montserrat','Cairo',sans-serif;font-weight:900;font-size:clamp(19px,4.8vw,25px);line-height:1.5;color:#fff;letter-spacing:-.2px;text-shadow:0 2px 14px rgba(2,20,28,.45)}
+.offers .fire{font-size:1.1em;filter:drop-shadow(0 0 10px rgba(255,160,60,.85))}
+.offers .offer-price{margin:0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.offers .offer-price .price{color:#a5f3fc;font-size:clamp(24px,5.4vw,32px);line-height:1.25}
+.offers .offer-price .price .cur{color:#d7f4f7}
+.offers .was{font-family:'Cairo',sans-serif;font-weight:700;font-size:clamp(13px,3.4vw,15px);color:rgba(255,255,255,.8);white-space:nowrap;display:inline-flex;align-items:baseline;gap:6px}
+.offers .was s{color:rgba(255,255,255,.7);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,150,150,.95);text-decoration-skip-ink:none}
+.offers .offer-price .fire{font-size:1.15em;align-self:center}
+.offers .offer-prices{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.offers .offer-prices li{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:8px 12px;border-radius:11px;background:rgba(255,255,255,.07)}
+.offers .offer-prices .sz{font-weight:800;font-size:14px;color:#a5f3fc;white-space:nowrap}
+.offers .offer-prices .price{font-size:clamp(19px,4.4vw,24px)}
+.offers .offer-prices .was{font-size:clamp(13px,3.6vw,15px);color:rgba(255,255,255,.85)}
+.offers .cardfoot{margin-top:auto;padding-top:20px}
+.offers .homebtn-sm{max-width:none;background:#fff;border-color:transparent;color:#0e7490}
+/* friday offers heading - variant A (warm fire, animated) */
+h2.h2-fire{font-family:'Noto Kufi Arabic','Cairo',sans-serif;font-weight:900;font-size:clamp(24px,5.2vw,34px);letter-spacing:-.2px;line-height:1.45}
+h2.h2-fire .h2-grad{display:inline-block;transform-origin:50% 70%;
+  background:linear-gradient(95deg,#b91c1c 0%,#c2410c 13%,#ea580c 27%,#f97316 41%,#dc2626 56%,#b91c1c 70%,#ea580c 86%,#b91c1c 100%);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:fireDrift 2.6s linear infinite alternate,fireFlicker 1.7s ease-in-out infinite,fireGlow 1.9s ease-in-out infinite}
+@keyframes fireDrift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes fireFlicker{0%,100%{transform:scale(1)}13%{transform:scale(1.022) translateY(-1px)}26%{transform:scale(.997)}41%{transform:scale(1.03) translateY(-1.5px)}55%{transform:scale(1.005)}68%{transform:scale(1.018) translateY(-.5px)}82%{transform:scale(1)}91%{transform:scale(1.012) translateY(-1px)}}
+@keyframes fireGlow{0%,100%{filter:brightness(1) drop-shadow(0 2px 6px rgba(234,88,12,.35))}35%{filter:brightness(1.22) drop-shadow(0 4px 22px rgba(249,115,22,.9))}70%{filter:brightness(1.08) drop-shadow(0 3px 14px rgba(220,38,38,.65))}}
+h2.h2-fire .h2-emoji{background:none;color:initial;-webkit-text-fill-color:initial;filter:none;animation:none}
+@media(prefers-reduced-motion:reduce){h2.h2-fire .h2-grad{animation:none}}
+/*FLAMES-START*/
+h2.h2-fire{position:relative;z-index:0}
+h2.h2-fire .word{position:relative;display:inline-block}
+h2.h2-fire .flames{position:absolute;left:50%;bottom:-.04em;transform:translateX(-50%);width:102%;height:0.85em;pointer-events:none;z-index:-1;filter:saturate(1.2)}
+h2.h2-fire .flames i{position:absolute;bottom:0;display:block;opacity:0;
+  clip-path:polygon(50% 0%,64% 18%,80% 46%,78% 74%,70% 100%,30% 100%,22% 74%,20% 46%,36% 18%);
+  background:linear-gradient(to top,rgba(255,246,206,.85) 0%,rgba(255,206,54,.8) 20%,rgba(255,140,12,.72) 46%,rgba(242,74,8,.45) 70%,rgba(198,30,8,.16) 88%,rgba(198,30,8,0) 100%);
+  filter:blur(.5px);transform-origin:50% 100%;will-change:transform,opacity;
+  animation-name:flameRise;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+h2.h2-fire .flames b{position:absolute;left:6%;right:6%;bottom:-.02em;height:0.20em;opacity:0.18;
+  background:radial-gradient(62% 100% at 50% 100%,rgba(255,178,44,.5),rgba(249,115,22,.14) 55%,rgba(249,115,22,0) 100%);
+  filter:blur(5px);animation:emberPulse 2.6s ease-in-out infinite}
+h2.h2-fire .h2-emoji,h2.h2-fire .h2-grad{position:relative;z-index:1}
+h2.h2-fire .word .h2-grad{display:inline-block}
+@keyframes flameRise{
+  0%{opacity:0;transform:translate3d(0,1px,0) scale(.55,.4) rotate(var(--rot,0deg))}
+  25%{opacity:0.62;transform:translate3d(var(--dx,0),-.03em,0) scale(.88,1) rotate(var(--rot,0deg))}
+  60%{opacity:0.45;transform:translate3d(calc(var(--dx,0) * -1),-.07em,0) scale(.78,1.12) rotate(var(--rot,0deg))}
+  100%{opacity:0;transform:translate3d(var(--dx,0),-.14em,0) scale(.44,1.35) rotate(var(--rot,0deg))}}
+@keyframes emberPulse{0%,100%{opacity:.26;transform:scaleY(.92)}50%{opacity:.46;transform:scaleY(1.06)}}
+@media(prefers-reduced-motion:reduce){h2.h2-fire .flames{display:none}}
+.offers .sec-head{padding-top:1.15em}
+/*FLAMES-END*/
+
 /* scroll reveal (class added by script) */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity var(--t-3) var(--ease-out),transform var(--t-3) var(--ease-out);transition-delay:var(--d,0ms)}
 .reveal.in{opacity:1;transform:none}
@@ -449,6 +512,7 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
 <nav class="tabbar-wrap" aria-label="أقسام الموقع">
   <div class="wrap">
     <div class="tabbar" role="tablist" aria-label="اختر القسم">
+      <button type="button" class="tab" id="tab-offers" role="tab" aria-selected="false" aria-controls="offers" data-panel="offers" tabindex="-1"><span class="tlabel">عروض الجمعة</span><span class="fires" aria-hidden="true">🔥🔥</span><span class="n" data-count="offers"></span></button>
       <button type="button" class="tab is-on" id="tab-laptops" role="tab" aria-selected="true" aria-controls="list" data-panel="list">اللابات المستعملة<span class="n" data-count="list"></span></button>
       <button type="button" class="tab" id="tab-chargers" role="tab" aria-selected="false" aria-controls="chargers" data-panel="chargers" tabindex="-1">شواحن اللابتوب<span class="n" data-count="chargers"></span></button>
       <button type="button" class="tab" id="tab-hdd" role="tab" aria-selected="false" aria-controls="hdd" data-panel="hdd" tabindex="-1">الهارديسك<span class="n" data-count="hdd"></span></button>
@@ -1006,6 +1070,100 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
   </div>
 </main>
 
+<section class="wrap chargers offers" id="offers" role="tabpanel" aria-labelledby="tab-offers" hidden>
+  <div class="sec-head">
+    <h2 class="h2-fire">
+      <span class="h2-emoji" aria-hidden="true">🔥</span> <span class="word"><span class="flames" aria-hidden="true">
+            <b></b>
+            <i style="left:7.8%;width:7.5%;height:0.38em;--dx:-1px;--rot:-2deg;animation-duration:2.05s;animation-delay:-0.38s"></i>
+            <i style="left:37.2%;width:6.5%;height:0.45em;--dx:2px;--rot:2deg;animation-duration:2.21s;animation-delay:-2.12s"></i>
+            <i style="left:62.6%;width:7.5%;height:0.45em;--dx:2px;--rot:4deg;animation-duration:2.23s;animation-delay:-1.05s"></i>
+            <i style="left:92.6%;width:7.5%;height:0.45em;--dx:-2px;--rot:-4deg;animation-duration:1.76s;animation-delay:-2.56s"></i>
+          </span><span class="h2-grad">عروض الجمعة</span></span> <span class="h2-emoji" aria-hidden="true">🔥</span>
+    </h2>
+  </div>
+  <div class="list" id="offers-cards">
+      <article class="item offer">
+        <div class="info">
+          <p class="offer-cond">اشتري اي لابتوب</p>
+          <p class="offer-gift">وهتاخد هدية ماوس ويرليس وشنطة&nbsp;<span class="fire" aria-hidden="true">🔥</span></p>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item offer">
+        <div class="info">
+          <p class="offer-cond">اشتري اي لابتوب فوق ٨٠٠٠ج</p>
+          <p class="offer-gift">وهتاخد هدية ماوس ويرليس وشنطة وستاند للابتوب&nbsp;<span class="fire" aria-hidden="true">🔥</span></p>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item offer">
+        <div class="info">
+          <p class="offer-cond">اشتري هارد Hikvision SSD ٥٠٠ جيجا</p>
+          <p class="offer-price">
+            <span class="price">٣٣٠٠<span class="cur">جنيه</span></span>
+            <span class="was">بدل <s>٣٥٠٠</s> جنيه</span>
+            <span class="fire" aria-hidden="true">🔥</span>
+          </p>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item offer">
+        <div class="info">
+          <p class="offer-cond">اشتري هارد خارجي ٣٢٠ أو ٥٠٠ أو تيرا</p>
+          <p class="offer-gift">عليه خصم ١٠٠ جنيه&nbsp;<span class="fire" aria-hidden="true">🔥</span></p>
+          <ul class="offer-prices">
+            <li><span class="sz">٣٢٠ جيجا</span><span class="price">٥٥٠<span class="cur">جنيه</span></span><span class="was">بدل <s>٦٥٠</s> جنيه</span></li>
+            <li><span class="sz">٥٠٠ جيجا</span><span class="price">٨٥٠<span class="cur">جنيه</span></span><span class="was">بدل <s>٩٥٠</s> جنيه</span></li>
+            <li><span class="sz">١ تيرا</span><span class="price">١٧٥٠<span class="cur">جنيه</span></span><span class="was">بدل <s>١٨٥٠</s> جنيه</span></li>
+          </ul>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item offer">
+        <div class="info">
+          <p class="offer-gift">اعمل ابجريد للابتوب وخد خصم ٢٠٠ج&nbsp;<span class="fire" aria-hidden="true">🔥</span></p>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="item offer">
+        <div class="info">
+          <p class="offer-gift">اشتري اي كاميرا ويرليس وخد خصم ١٠٠ جنيه&nbsp;<span class="fire" aria-hidden="true">🔥</span></p>
+          <div class="cardfoot">
+            <button type="button" class="homebtn homebtn-sm" data-home>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              الرئيسية
+            </button>
+          </div>
+        </div>
+      </article>
+  </div>
+</section>
 <section class="wrap chargers" id="chargers" role="tabpanel" aria-labelledby="tab-chargers" hidden>
   <div class="sec-head">
     <h2>شواحن اللابتوب</h2>
@@ -2059,7 +2217,7 @@ header.hero .cartbtn .badge.pop{animation:badgePop .34s var(--ease-out)}
   }
   function fromHash(scroll){
     var h=(location.hash||'').replace('#','');
-    setTab((h==='chargers'||h==='hdd'||h==='ram'||h==='flash'||h==='accessories'||h==='laptopacc'||h==='cctv'||h==='network')?h:'list', scroll);
+    setTab((h==='offers'||h==='chargers'||h==='hdd'||h==='ram'||h==='flash'||h==='accessories'||h==='laptopacc'||h==='cctv'||h==='network')?h:'list', scroll);
   }
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
@@ -2217,6 +2375,7 @@ if('serviceWorker' in navigator){
   function inject(){
     var arts=document.querySelectorAll('article.item'), i, art, info, b;
     for(i=0;i<arts.length;i++){ art=arts[i];
+      if(art.classList.contains('offer')){ continue; }
       if(art.querySelector('.addbtn')){ continue; }
       info=cardInfo(art);
       b=document.createElement('button');
