@@ -2708,8 +2708,27 @@ h2.h2-fire .word .h2-grad{display:inline-block}
 })();
 </script>
 <script>
+/* عروض الجمعة: التاب والقسم بيظهروا يوم الجمعة بس، بتوقيت القاهرة */
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function isFridayCairo(){
+    try{
+      return new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short'}).format(new Date())==='Fri';
+    }catch(e){
+      return new Date().getDay()===5;
+    }
+  }
+  var on=isFridayCairo();
+  window.__offersToday=on;
+  var btn=document.getElementById('tab-offers');
+  if(btn){ btn.hidden=!on; }
+  setInterval(function(){
+    if(isFridayCairo()!==on){ location.reload(); }
+  }, 60000);
+})();
+</script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab')).filter(function(t){ return !t.hidden; });
   var panels={};
   tabs.forEach(function(t){
     var id=t.getAttribute('data-panel'), el=document.getElementById(id);
@@ -2995,8 +3014,8 @@ if('serviceWorker' in navigator){
       emptyEl=document.getElementById('quickEmpty'),
       resetBtn=document.getElementById('quickReset'),
       bar=document.querySelector('.tabbar');
-  var panels=[].slice.call(document.querySelectorAll('main[id],section[id]'));
-  var cards=[].slice.call(document.querySelectorAll('article.item')).map(function(el){
+  var panels=[].slice.call(document.querySelectorAll('main[id],section[id]')).filter(function(p){ return p.id!=='offers' || window.__offersToday!==false; });
+  var cards=[].slice.call(document.querySelectorAll('article.item')).filter(function(el){ return window.__offersToday!==false || !(el.closest && el.closest('#offers')); }).map(function(el){
     var m=el.querySelector('.model'), s=el.querySelector('.specs'), g=el.querySelector('.gifts');
     return {el:el, t:norm((m?m.textContent:'')+' '+(s?s.textContent:'')+' '+(g?g.textContent:''))};
   });
